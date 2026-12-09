@@ -4,21 +4,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080d1b">
 
-  <title>MASTERMIND CLOUD | Premium Video Library</title>
+  <meta name="theme-color" content="#080b18">
+  <meta name="description" content="MASTERMIND CLOUD - Your Personal Cloud Space">
 
-  <meta
-    name="description"
-    content="MASTERMIND CLOUD - Premium TeraBox Video Library."
-  >
+  <title>MASTERMIND CLOUD</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
-    rel="stylesheet"
-  >
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 
@@ -27,26 +22,30 @@
 
 <body>
 
-  <div class="background-effects">
-    <div class="gradient-orb orb-one"></div>
-    <div class="gradient-orb orb-two"></div>
-    <div class="gradient-orb orb-three"></div>
-    <div class="grid-overlay"></div>
-    <div class="particles" id="particles"></div>
-  </div>
+  <!-- BACKGROUND PARTICLES -->
+  <div class="particles" id="particles"></div>
 
+  <div class="background-orb orb-one"></div>
+  <div class="background-orb orb-two"></div>
+
+  <!-- HEADER -->
   <header class="topbar">
-    <a href="#" class="brand">
-      <span class="brand-icon">
+
+    <div class="brand">
+
+      <div class="brand-icon">
         <i data-lucide="cloud"></i>
-      </span>
+      </div>
 
-      <span class="brand-name">
-        MASTERMIND<span>CLOUD</span>
-      </span>
-    </a>
+      <div class="brand-text">
+        <strong>MASTERMIND</strong>
+        <span>CLOUD SERVER</span>
+      </div>
 
-    <div class="header-right">
+    </div>
+
+    <div class="header-actions">
+
       <span class="online-status">
         <span class="status-dot"></span>
         ONLINE
@@ -55,294 +54,235 @@
       <button
         class="theme-button"
         id="themeButton"
-        type="button"
         aria-label="Change theme"
       >
         <i data-lucide="palette"></i>
       </button>
+
     </div>
+
   </header>
 
+  <!-- MAIN CONTENT -->
   <main>
 
     <!-- HERO SECTION -->
-
-    <section class="hero-section">
+    <section class="hero">
 
       <div class="hero-content">
 
-        <div class="hero-badge">
-          <span class="badge-dot"></span>
-          PREMIUM CLOUD EXPERIENCE
-        </div>
+        <span class="hero-tag">
+          <i data-lucide="sparkles"></i>
+          YOUR PERSONAL CLOUD SPACE
+        </span>
 
         <h1>
           Welcome to
-          <span class="gradient-text">MASTERMIND</span>
-          <span class="hero-cloud-text">CLOUD</span>
+          <span>MASTERMIND CLOUD</span>
         </h1>
 
-        <p class="hero-description">
-          Your premium destination for discovering
-          and accessing TeraBox video links.
+        <p>
+          Your personal cloud destination.
+          Simple, modern and always accessible.
         </p>
 
-        <div class="hero-actions">
-          <a href="#library" class="primary-button">
-            <i data-lucide="play-circle"></i>
-            Explore Videos
-          </a>
+        <div class="hero-buttons">
 
           <a
-            href="https://1024terabox.com/s/10gN5EaaprWNpd_HIlyJ3Fw"
+            href="https://1024terabox.com/s/1YKO97GFzIpCY1ZI3sTS9fw"
             target="_blank"
             rel="noopener noreferrer"
-            class="secondary-button"
+            class="primary-button"
           >
-            <i data-lucide="external-link"></i>
             Open TeraBox
+            <i data-lucide="external-link"></i>
           </a>
+
+          <a href="#about" class="secondary-button">
+            Explore
+            <i data-lucide="arrow-down"></i>
+          </a>
+
         </div>
 
+        <!-- STATS -->
         <div class="hero-stats">
-          <div class="stat-item">
-            <span class="stat-number" id="videoCount">01</span>
-            <span class="stat-label">VIDEO LINKS</span>
+
+          <div>
+            <strong>24/7</strong>
+            <span>ACCESS</span>
           </div>
 
-          <div class="stat-divider"></div>
-
-          <div class="stat-item">
-            <span class="stat-number">24/7</span>
-            <span class="stat-label">ACCESS</span>
+          <div>
+            <strong>100%</strong>
+            <span>ONLINE</span>
           </div>
 
-          <div class="stat-divider"></div>
-
-          <div class="stat-item">
-            <span class="stat-number">100%</span>
-            <span class="stat-label">CLOUD LINKS</span>
+          <div>
+            <strong>CLOUD</strong>
+            <span>STORAGE</span>
           </div>
+
         </div>
 
       </div>
 
+      <!-- CLOUD VISUAL -->
       <div class="hero-visual">
 
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
+        <div class="cloud-illustration">
 
-        <div class="floating-card floating-card-top">
-          <i data-lucide="shield-check"></i>
-          <span>Cloud Access</span>
-        </div>
+          <i data-lucide="cloud"></i>
 
-        <div class="cloud-main">
-          <div class="cloud-glow"></div>
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
 
-          <i data-lucide="cloud" class="cloud-icon"></i>
-
-          <div class="cloud-inside">
-            <i data-lucide="play"></i>
+          <div class="floating-card floating-card-one">
+            <i data-lucide="cloud"></i>
+            Cloud Space
           </div>
-        </div>
 
-        <div class="floating-card floating-card-bottom">
-          <span class="mini-status"></span>
-          <span>System Ready</span>
+          <div class="floating-card floating-card-two">
+            <i data-lucide="shield-check"></i>
+            Easy Access
+          </div>
+
         </div>
 
       </div>
 
     </section>
 
-    <!-- LIBRARY SECTION -->
-
-    <section class="library-section" id="library">
+    <!-- ABOUT SECTION -->
+    <section class="library-section" id="about">
 
       <div class="section-heading">
 
         <div>
-          <div class="section-eyebrow">
-            <span></span>
-            VIDEO COLLECTION
-          </div>
+          <span class="section-tag">ABOUT US</span>
+          <h2>MASTERMIND CLOUD</h2>
 
-          <h2>
-            Explore Your
-            <span class="gradient-text">Library</span>
-          </h2>
-
-          <p>All available TeraBox video links in one place.</p>
-        </div>
-
-        <div class="library-count">
-          <i data-lucide="clapperboard"></i>
-          <span>01 VIDEO</span>
+          <p>
+            A simple and modern destination
+            for your cloud experience.
+          </p>
         </div>
 
       </div>
 
-      <div class="video-grid" id="videoGrid">
+      <div class="about-content">
 
-        <!-- VIDEO CARD -->
+        <div class="about-icon">
+          <i data-lucide="cloud-lightning"></i>
+        </div>
 
-        <article class="video-card">
+        <h3>Your Cloud. Your Space.</h3>
 
-          <div class="video-thumbnail">
+        <p>
+          Welcome to MASTERMIND CLOUD.
+          Access your cloud space through
+          our connected TeraBox link.
+        </p>
 
-            <div class="thumbnail-background">
-              <i data-lucide="film"></i>
-            </div>
+        <a
+          href="https://1024terabox.com/s/1YKO97GFzIpCY1ZI3sTS9fw"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="primary-button"
+        >
+          Visit Cloud
+          <i data-lucide="arrow-up-right"></i>
+        </a>
 
-            <div class="thumbnail-overlay"></div>
-
-            <div class="video-type">
-              <i data-lucide="cloud"></i>
-              TERABOX
-            </div>
-
-            <div class="play-button">
-              <i data-lucide="play"></i>
-            </div>
-
-            <div class="video-number">01</div>
-
-          </div>
-
-          <div class="video-card-content">
-
-            <div class="video-category">
-              <span class="category-dot"></span>
-              VIDEO LIBRARY
-            </div>
-
-            <h3>Cox Bazar Funny Video</h3>
-
-            <p>
-              Available through TeraBox.
-              Click below to open the video.
-            </p>
-
-            <a
-              href="https://1024terabox.com/s/10gN5EaaprWNpd_HIlyJ3Fw"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="video-open-button"
-            >
-              <span>
-                <i data-lucide="play-circle"></i>
-                Watch Video
-              </span>
-
-              <i data-lucide="arrow-up-right"></i>
-            </a>
-
-          </div>
-
-        </article>
-
-      </div>
-
-      <div class="empty-state" id="emptyState" hidden>
-        <i data-lucide="cloud-off"></i>
-        <h3>No Videos Available</h3>
-        <p>New video links will appear here when added.</p>
       </div>
 
     </section>
 
-    <!-- FOOTER -->
-
-    <footer class="footer">
-
-      <div class="footer-line"></div>
-
-      <div class="footer-content">
-
-        <a href="#" class="footer-brand">
-          <i data-lucide="cloud"></i>
-          MASTERMIND CLOUD
-        </a>
-
-        <p>
-          Premium Cloud Video Link Library
-        </p>
-
-        <div class="footer-credit">
-          <span>DESIGNED & DEVELOPED BY</span>
-          <strong>MASTERMIND</strong>
-        </div>
-
-        <div class="copyright">
-          © <span id="currentYear">2026</span>
-          MASTERMIND CLOUD. All Rights Reserved.
-        </div>
-
-      </div>
-
-    </footer>
-
   </main>
 
-  <!-- THEME PANEL -->
+  <!-- FOOTER -->
+  <footer class="footer">
 
-  <div class="theme-panel" id="themePanel" aria-hidden="true">
+    <div class="footer-content">
 
-    <div class="theme-panel-header">
-      <div>
-        <span class="panel-eyebrow">PERSONALIZE</span>
-        <h3>Choose Theme</h3>
+      <div class="footer-brand">
+        <i data-lucide="cloud"></i>
+        MASTERMIND CLOUD
       </div>
 
+      <p>Developer MASTERMIND</p>
+
+      <span>
+        © <span id="currentYear"></span> All Rights Reserved.
+      </span>
+
+    </div>
+
+  </footer>
+
+  <!-- THEME BACKDROP -->
+  <div
+    class="panel-backdrop"
+    id="panelBackdrop"
+  ></div>
+
+  <!-- THEME PANEL -->
+  <aside
+    class="theme-panel"
+    id="themePanel"
+    aria-hidden="true"
+  >
+
+    <div class="theme-panel-header">
+
+      <h3>Choose Theme</h3>
+
       <button
-        class="close-theme"
         id="closeThemeButton"
-        type="button"
-        aria-label="Close themes"
+        aria-label="Close theme panel"
       >
         <i data-lucide="x"></i>
       </button>
+
     </div>
 
     <div class="theme-options">
 
-      <button class="theme-option active" data-theme="dark" type="button">
+      <button class="theme-option" data-theme="dark">
         <span class="theme-color dark-color"></span>
-        <span>Midnight</span>
+        Dark
       </button>
 
-      <button class="theme-option" data-theme="light" type="button">
+      <button class="theme-option" data-theme="light">
         <span class="theme-color light-color"></span>
-        <span>Light</span>
+        Light
       </button>
 
-      <button class="theme-option" data-theme="ocean" type="button">
+      <button class="theme-option" data-theme="ocean">
         <span class="theme-color ocean-color"></span>
-        <span>Ocean Blue</span>
+        Ocean
       </button>
 
-      <button class="theme-option" data-theme="purple" type="button">
+      <button class="theme-option" data-theme="purple">
         <span class="theme-color purple-color"></span>
-        <span>Royal Purple</span>
+        Purple
       </button>
 
-      <button class="theme-option" data-theme="emerald" type="button">
+      <button class="theme-option" data-theme="emerald">
         <span class="theme-color emerald-color"></span>
-        <span>Emerald</span>
+        Emerald
       </button>
 
-      <button class="theme-option" data-theme="sunset" type="button">
+      <button class="theme-option" data-theme="sunset">
         <span class="theme-color sunset-color"></span>
-        <span>Sunset</span>
+        Sunset
       </button>
 
     </div>
 
-  </div>
+  </aside>
 
-  <div class="panel-backdrop" id="panelBackdrop"></div>
-
+  <!-- JAVASCRIPT -->
   <script src="script.js"></script>
 
 </body>
