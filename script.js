@@ -1,7 +1,7 @@
 
 /* ==========================================
    MASTERMIND CLOUD
-   PREMIUM INTERACTIVE APPLICATION
+   PREMIUM JAVASCRIPT
 ========================================== */
 
 "use strict";
@@ -17,6 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   refreshIcons();
 
+
   // CURRENT YEAR
   const yearElement = document.getElementById("currentYear");
 
@@ -24,11 +25,13 @@ document.addEventListener("DOMContentLoaded", () => {
     yearElement.textContent = new Date().getFullYear();
   }
 
+
   // THEME SYSTEM
   const themeButton = document.getElementById("themeButton");
   const themePanel = document.getElementById("themePanel");
   const closeThemeButton = document.getElementById("closeThemeButton");
   const backdrop = document.getElementById("panelBackdrop");
+
   const themeOptions = document.querySelectorAll(".theme-option");
 
   const availableThemes = [
@@ -40,7 +43,10 @@ document.addEventListener("DOMContentLoaded", () => {
     "sunset"
   ];
 
+
+  // APPLY THEME
   function applyTheme(theme) {
+
     if (!availableThemes.includes(theme)) {
       theme = "dark";
     }
@@ -54,13 +60,18 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     themeOptions.forEach(option => {
+
       option.classList.toggle(
         "active",
         option.dataset.theme === theme
       );
+
     });
+
   }
 
+
+  // LOAD SAVED THEME
   let savedTheme = "dark";
 
   try {
@@ -72,48 +83,85 @@ document.addEventListener("DOMContentLoaded", () => {
 
   applyTheme(savedTheme);
 
+
+  // OPEN THEME PANEL
   function openThemePanel() {
+
     themePanel?.classList.add("active");
     backdrop?.classList.add("active");
 
     themePanel?.setAttribute("aria-hidden", "false");
+
   }
 
+
+  // CLOSE THEME PANEL
   function closeThemePanel() {
+
     themePanel?.classList.remove("active");
     backdrop?.classList.remove("active");
 
     themePanel?.setAttribute("aria-hidden", "true");
+
   }
 
-  themeButton?.addEventListener("click", openThemePanel);
-  closeThemeButton?.addEventListener("click", closeThemePanel);
-  backdrop?.addEventListener("click", closeThemePanel);
 
+  // THEME BUTTON EVENTS
+  themeButton?.addEventListener("click", openThemePanel);
+
+  closeThemeButton?.addEventListener(
+    "click",
+    closeThemePanel
+  );
+
+  backdrop?.addEventListener(
+    "click",
+    closeThemePanel
+  );
+
+
+  // SELECT THEME
   themeOptions.forEach(option => {
+
     option.addEventListener("click", () => {
+
       applyTheme(option.dataset.theme);
+
     });
+
   });
+
 
   // ESCAPE KEY
   document.addEventListener("keydown", event => {
+
     if (event.key === "Escape") {
       closeThemePanel();
     }
+
   });
+
 
   // ANIMATED PARTICLES
   const particleContainer = document.getElementById("particles");
 
   function createParticles() {
+
     if (!particleContainer) return;
 
-    const particleCount = window.innerWidth < 600 ? 16 : 30;
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (reducedMotion) return;
+
+    const particleCount =
+      window.innerWidth < 600 ? 16 : 30;
 
     particleContainer.innerHTML = "";
 
     for (let i = 0; i < particleCount; i++) {
+
       const particle = document.createElement("span");
 
       particle.className = "live-particle";
@@ -138,19 +186,24 @@ document.addEventListener("DOMContentLoaded", () => {
       `;
 
       particleContainer.appendChild(particle);
+
     }
+
   }
 
   createParticles();
 
-  // PARTICLE ANIMATION STYLES
+
+  // PARTICLE ANIMATION CSS
   if (!document.getElementById("liveAnimationStyles")) {
+
     const style = document.createElement("style");
 
     style.id = "liveAnimationStyles";
 
     style.textContent = `
       @keyframes particleRise {
+
         0% {
           transform: translate3d(0, 0, 0);
           opacity: 0;
@@ -168,27 +221,18 @@ document.addEventListener("DOMContentLoaded", () => {
           transform: translate3d(35px, -110vh, 0);
           opacity: 0;
         }
-      }
 
-      .video-open-button {
-        position: relative;
-        overflow: hidden;
-      }
-
-      .video-card {
-        will-change: transform;
-      }
-
-      .hero-visual {
-        perspective: 900px;
       }
     `;
 
     document.head.appendChild(style);
+
   }
 
-  // RIPPLE EFFECT
+
+  // BUTTON RIPPLE EFFECT
   function addRipple(event) {
+
     const button = event.currentTarget;
 
     if (button.disabled) return;
@@ -199,7 +243,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     ripple.className = "ripple-effect";
 
-    const diameter = Math.max(rect.width, rect.height);
+    const diameter = Math.max(
+      rect.width,
+      rect.height
+    );
 
     ripple.style.width = `${diameter}px`;
     ripple.style.height = `${diameter}px`;
@@ -215,64 +262,24 @@ document.addEventListener("DOMContentLoaded", () => {
     ripple.addEventListener("animationend", () => {
       ripple.remove();
     });
+
   }
+
 
   document.querySelectorAll(
-    ".primary-button, .secondary-button, .theme-button, .video-open-button"
+    ".primary-button, .secondary-button, .theme-button"
   ).forEach(button => {
+
     button.addEventListener("click", addRipple);
+
   });
 
-  // VIDEO CARD INTERACTION
-  const videoCards = document.querySelectorAll(".video-card");
-
-  videoCards.forEach((card, index) => {
-    card.style.animationDelay = `${index * 0.15}s`;
-
-    const thumbnail = card.querySelector(".video-thumbnail");
-
-    if (thumbnail) {
-      thumbnail.addEventListener("mouseenter", () => {
-        card.classList.add("card-hovered");
-      });
-
-      thumbnail.addEventListener("mouseleave", () => {
-        card.classList.remove("card-hovered");
-      });
-    }
-  });
-
-  // VIDEO COUNT
-  const videoCount = document.getElementById("videoCount");
-
-  if (videoCount) {
-    const count = document.querySelectorAll(".video-card").length;
-
-    videoCount.textContent = String(count).padStart(2, "0");
-  }
-
-  // LIBRARY COUNT
-  const libraryCount = document.querySelector(".library-count span");
-
-  if (libraryCount) {
-    const count = document.querySelectorAll(".video-card").length;
-
-    libraryCount.textContent =
-      `${String(count).padStart(2, "0")} VIDEO${count === 1 ? "" : "S"}`;
-  }
-
-  // EMPTY LIBRARY STATE
-  const emptyState = document.getElementById("emptyState");
-
-  if (emptyState) {
-    const count = document.querySelectorAll(".video-card").length;
-
-    emptyState.hidden = count !== 0;
-  }
 
   // SMOOTH SCROLL
   document.querySelectorAll('a[href^="#"]').forEach(link => {
+
     link.addEventListener("click", event => {
+
       const targetId = link.getAttribute("href");
 
       if (!targetId || targetId === "#") return;
@@ -280,41 +287,60 @@ document.addEventListener("DOMContentLoaded", () => {
       const target = document.querySelector(targetId);
 
       if (target) {
+
         event.preventDefault();
 
         target.scrollIntoView({
           behavior: "smooth",
           block: "start"
         });
+
       }
+
     });
+
   });
+
 
   // REVEAL ANIMATION
   const revealElements = document.querySelectorAll(
-    ".section-heading, .video-card, .footer-content"
+    ".section-heading, .about-content, .footer-content"
   );
 
   if ("IntersectionObserver" in window) {
+
     const observer = new IntersectionObserver(
       (entries, currentObserver) => {
+
         entries.forEach(entry => {
+
           if (entry.isIntersecting) {
+
             entry.target.classList.add("revealed");
+
             currentObserver.unobserve(entry.target);
+
           }
+
         });
+
       },
       {
         threshold: 0.12
       }
     );
 
+
     revealElements.forEach(element => {
+
       element.classList.add("reveal-element");
+
       observer.observe(element);
+
     });
 
+
+    // REVEAL STYLE
     const revealStyle = document.createElement("style");
 
     revealStyle.textContent = `
@@ -338,20 +364,15 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
 
     document.head.appendChild(revealStyle);
+
   }
 
-  // REDUCED MOTION SUPPORT
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  );
-
-  if (reducedMotion.matches && particleContainer) {
-    particleContainer.innerHTML = "";
-  }
 
   // FINAL ICON REFRESH
   refreshIcons();
 
+
+  // CONSOLE MESSAGE
   console.log(
     "%c MASTERMIND CLOUD ",
     "background:linear-gradient(90deg,#648cff,#a56bff);color:white;padding:10px 18px;border-radius:8px;font-weight:bold;"
