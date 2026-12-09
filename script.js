@@ -1,906 +1,365 @@
 
-/* MASTERMIND x CLOUD SERVER
-   Complete Frontend Application Script
-*/
+/* ==========================================
+   MASTERMIND CLOUD
+   PREMIUM INTERACTIVE APPLICATION
+========================================== */
 
 "use strict";
 
-const STORAGE_KEYS = {
-  folders: "mastermind_folders",
-  theme: "mastermind_theme",
-  media: "mastermind_media"
-};
+document.addEventListener("DOMContentLoaded", () => {
 
-const DEFAULT_FOLDERS = [
-  { id: "folder-videos", name: "Videos", createdAt: Date.now() },
-  { id: "folder-photos", name: "Photos", createdAt: Date.now() },
-  { id: "folder-documents", name: "Documents", createdAt: Date.now() }
-];
-
-let folders = [];
-let mediaFiles = [];
-let selectedMedia = new Set();
-let currentMedia = null;
-let currentPage = "Dashboard";
-let currentFilter = "all";
-let searchQuery = "";
-let mediaSort = "newest";
-let currentTheme = "dark";
-let objectUrls = [];
-
-const $ = (id) => document.getElementById(id);
-
-function readStorage(key, fallback) {
-  try {
-    const value = localStorage.getItem(key);
-    return value ? JSON.parse(value) : fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-function saveStorage(key, value) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    showToast("Browser storage is full.");
-  }
-}
-
-function createId() {
-  return "item-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
-}
-
-function showToast(message) {
-  let toast = $("appToast");
-
-  if (!toast) {
-    toast = document.createElement("div");
-    toast.id = "appToast";
-    toast.className = "app-toast";
-    document.body.appendChild(toast);
+  // ICON INITIALIZATION
+  function refreshIcons() {
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
   }
 
-  toast.textContent = message;
-  toast.classList.add("show");
+  refreshIcons();
 
-  clearTimeout(showToast.timer);
-  showToast.timer = setTimeout(() => {
-    toast.classList.remove("show");
-  }, 2600);
-}
+  // CURRENT YEAR
+  const yearElement = document.getElementById("currentYear");
 
-function formatBytes(bytes) {
-  if (!Number.isFinite(bytes) || bytes <= 0) return "0 B";
-
-  const units = ["B", "KB", "MB", "GB", "TB"];
-  const index = Math.min(
-    Math.floor(Math.log(bytes) / Math.log(1024)),
-    units.length - 1
-  );
-
-  return `${(bytes / Math.pow(1024, index)).toFixed(2)} ${units[index]}`;
-}
-
-function formatDate(date) {
-  return new Date(date).toLocaleDateString(undefined, {
-    year: "numeric",
-    month: "short",
-    day: "numeric"
-  });
-}
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, (character) => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[character]);
-}
-
-function initializeApp() {
-  folders = readStorage(STORAGE_KEYS.folders, DEFAULT_FOLDERS);
-  mediaFiles = [];
-
-  currentTheme = localStorage.getItem(STORAGE_KEYS.theme) || "dark";
-
-  setupTheme();
-  setupNavigation();
-  setupUpload();
-  setupFolders();
-  setupSearchAndFilters();
-  setupBulkActions();
-  setupQuickActions();
-  setupVideoPlayer();
-  setupFileInfo();
-  setupShareModal();
-  setupSidebar();
-  setupTeraBoxPreview();
-
-  renderFolders();
-  renderMedia();
-  updateDashboard();
-  updateStorageDisplay();
-
-  window.addEventListener("keydown", handleKeyboardShortcuts);
-}
-
-function setupTheme() {
-  document.documentElement.dataset.theme = currentTheme;
-
-  const themeSelect = $("themeSelect");
-  if (themeSelect) {
-    themeSelect.value = currentTheme;
-
-    themeSelect.addEventListener("change", () => {
-      currentTheme = themeSelect.value;
-      document.documentElement.dataset.theme = currentTheme;
-      localStorage.setItem(STORAGE_KEYS.theme, currentTheme);
-    });
-  }
-}
-
-function setupNavigation() {
-  document.querySelectorAll(".nav-link").forEach((link) => {
-    link.addEventListener("click", (event) => {
-      event.preventDefault();
-
-      const page = link.dataset.page;
-      if (page) renderNavigationPage(page);
-    });
-  });
-}
-
-function renderNavigationPage(page) {
-  currentPage = page;
-
-  document.querySelectorAll(".nav-link").forEach((link) => {
-    link.classList.toggle("active", link.dataset.page === page);
-  });
-
-  const mainContent = document.querySelector(".main-content");
-
-  if (mainContent) {
-    mainContent.dataset.currentPage = page.toLowerCase().replace(/\s+/g, "-");
+  if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
   }
 
-  document.querySelectorAll(".content-section").forEach((section) => {
-    section.classList.toggle(
-      "active",
-      section.dataset.page === page
-    );
-  });
+  // THEME SYSTEM
+  const themeButton = document.getElementById("themeButton");
+  const themePanel = document.getElementById("themePanel");
+  const closeThemeButton = document.getElementById("closeThemeButton");
+  const backdrop = document.getElementById("panelBackdrop");
+  const themeOptions = document.querySelectorAll(".theme-option");
 
-  const title = $("pageTitle");
-  if (title) title.textContent = page;
-
-  if (page === "Dashboard") {
-    setDashboardVisibility(true);
-  } else {
-    setDashboardVisibility(false);
-    renderNavigationContent(page);
-  }
-
-  closeSidebarOnMobile();
-}
-
-function setDashboardVisibility(visible) {
-  const dashboardSections = [
-    ".premium-welcome",
-    ".premium-stats",
-    ".premium-storage",
-    ".quick-actions-section",
-    ".activity-section"
+  const availableThemes = [
+    "dark",
+    "light",
+    "ocean",
+    "purple",
+    "emerald",
+    "sunset"
   ];
 
-  dashboardSections.forEach((selector) => {
-    const element = document.querySelector(selector);
-    if (element) element.hidden = !visible;
+  function applyTheme(theme) {
+    if (!availableThemes.includes(theme)) {
+      theme = "dark";
+    }
+
+    document.documentElement.dataset.theme = theme;
+
+    try {
+      localStorage.setItem("mastermind_cloud_theme", theme);
+    } catch (error) {
+      console.warn("Theme preference could not be saved.");
+    }
+
+    themeOptions.forEach(option => {
+      option.classList.toggle(
+        "active",
+        option.dataset.theme === theme
+      );
+    });
+  }
+
+  let savedTheme = "dark";
+
+  try {
+    savedTheme =
+      localStorage.getItem("mastermind_cloud_theme") || "dark";
+  } catch (error) {
+    console.warn("Saved theme unavailable.");
+  }
+
+  applyTheme(savedTheme);
+
+  function openThemePanel() {
+    themePanel?.classList.add("active");
+    backdrop?.classList.add("active");
+
+    themePanel?.setAttribute("aria-hidden", "false");
+  }
+
+  function closeThemePanel() {
+    themePanel?.classList.remove("active");
+    backdrop?.classList.remove("active");
+
+    themePanel?.setAttribute("aria-hidden", "true");
+  }
+
+  themeButton?.addEventListener("click", openThemePanel);
+  closeThemeButton?.addEventListener("click", closeThemePanel);
+  backdrop?.addEventListener("click", closeThemePanel);
+
+  themeOptions.forEach(option => {
+    option.addEventListener("click", () => {
+      applyTheme(option.dataset.theme);
+    });
   });
 
-  const foldersSection = $("foldersSection");
-  const mediaSection = $("mediaSection");
+  // ESCAPE KEY
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeThemePanel();
+    }
+  });
 
-  if (foldersSection) foldersSection.hidden = !visible;
-  if (mediaSection) mediaSection.hidden = !visible;
-}
+  // ANIMATED PARTICLES
+  const particleContainer = document.getElementById("particles");
 
-function renderNavigationContent(page) {
-  const foldersSection = $("foldersSection");
-  const mediaSection = $("mediaSection");
+  function createParticles() {
+    if (!particleContainer) return;
 
-  if (foldersSection) foldersSection.hidden = page !== "Folders";
-  if (mediaSection) mediaSection.hidden = page !== "All Files" && page !== "Recent";
+    const particleCount = window.innerWidth < 600 ? 16 : 30;
 
-  if (page === "Folders") renderFolders();
-  if (page === "All Files" || page === "Recent") renderMedia();
+    particleContainer.innerHTML = "";
 
-  if (page === "Shared Files") {
-    showToast("Shared links are managed through the Share option.");
+    for (let i = 0; i < particleCount; i++) {
+      const particle = document.createElement("span");
+
+      particle.className = "live-particle";
+
+      const size = Math.random() * 4 + 2;
+      const left = Math.random() * 100;
+      const duration = Math.random() * 12 + 8;
+      const delay = Math.random() * 10;
+
+      particle.style.cssText = `
+        position: absolute;
+        left: ${left}%;
+        bottom: -20px;
+        width: ${size}px;
+        height: ${size}px;
+        border-radius: 50%;
+        background: var(--primary);
+        opacity: .55;
+        box-shadow: 0 0 12px var(--primary);
+        animation: particleRise ${duration}s linear ${delay}s infinite;
+        pointer-events: none;
+      `;
+
+      particleContainer.appendChild(particle);
+    }
   }
 
-  if (page === "Trash") {
-    showToast("Trash is not connected to cloud storage yet.");
+  createParticles();
+
+  // PARTICLE ANIMATION STYLES
+  if (!document.getElementById("liveAnimationStyles")) {
+    const style = document.createElement("style");
+
+    style.id = "liveAnimationStyles";
+
+    style.textContent = `
+      @keyframes particleRise {
+        0% {
+          transform: translate3d(0, 0, 0);
+          opacity: 0;
+        }
+
+        15% {
+          opacity: .55;
+        }
+
+        85% {
+          opacity: .35;
+        }
+
+        100% {
+          transform: translate3d(35px, -110vh, 0);
+          opacity: 0;
+        }
+      }
+
+      .video-open-button {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .video-card {
+        will-change: transform;
+      }
+
+      .hero-visual {
+        perspective: 900px;
+      }
+    `;
+
+    document.head.appendChild(style);
   }
 
-  if (page === "Themes") {
-    showToast("Choose a theme from the theme selector.");
+  // RIPPLE EFFECT
+  function addRipple(event) {
+    const button = event.currentTarget;
+
+    if (button.disabled) return;
+
+    const rect = button.getBoundingClientRect();
+
+    const ripple = document.createElement("span");
+
+    ripple.className = "ripple-effect";
+
+    const diameter = Math.max(rect.width, rect.height);
+
+    ripple.style.width = `${diameter}px`;
+    ripple.style.height = `${diameter}px`;
+
+    ripple.style.left =
+      `${event.clientX - rect.left - diameter / 2}px`;
+
+    ripple.style.top =
+      `${event.clientY - rect.top - diameter / 2}px`;
+
+    button.appendChild(ripple);
+
+    ripple.addEventListener("animationend", () => {
+      ripple.remove();
+    });
   }
 
-  if (page === "Settings") {
-    showToast("Settings are available in the top bar.");
+  document.querySelectorAll(
+    ".primary-button, .secondary-button, .theme-button, .video-open-button"
+  ).forEach(button => {
+    button.addEventListener("click", addRipple);
+  });
+
+  // VIDEO CARD INTERACTION
+  const videoCards = document.querySelectorAll(".video-card");
+
+  videoCards.forEach((card, index) => {
+    card.style.animationDelay = `${index * 0.15}s`;
+
+    const thumbnail = card.querySelector(".video-thumbnail");
+
+    if (thumbnail) {
+      thumbnail.addEventListener("mouseenter", () => {
+        card.classList.add("card-hovered");
+      });
+
+      thumbnail.addEventListener("mouseleave", () => {
+        card.classList.remove("card-hovered");
+      });
+    }
+  });
+
+  // VIDEO COUNT
+  const videoCount = document.getElementById("videoCount");
+
+  if (videoCount) {
+    const count = document.querySelectorAll(".video-card").length;
+
+    videoCount.textContent = String(count).padStart(2, "0");
   }
-}
 
-function setupUpload() {
-  const uploadButton = $("uploadButton");
-  const fileInput = $("fileInput");
+  // LIBRARY COUNT
+  const libraryCount = document.querySelector(".library-count span");
 
-  if (uploadButton && fileInput) {
-    uploadButton.addEventListener("click", () => fileInput.click());
+  if (libraryCount) {
+    const count = document.querySelectorAll(".video-card").length;
+
+    libraryCount.textContent =
+      `${String(count).padStart(2, "0")} VIDEO${count === 1 ? "" : "S"}`;
   }
 
-  if (fileInput) {
-    fileInput.addEventListener("change", (event) => {
-      const files = Array.from(event.target.files || []);
+  // EMPTY LIBRARY STATE
+  const emptyState = document.getElementById("emptyState");
 
-      files.forEach((file) => {
-        const url = URL.createObjectURL(file);
-        objectUrls.push(url);
+  if (emptyState) {
+    const count = document.querySelectorAll(".video-card").length;
 
-        mediaFiles.push({
-          id: createId(),
-          name: file.name,
-          type: file.type,
-          size: file.size,
-          modified: Date.now(),
-          url,
-          file,
-          folderId: null
+    emptyState.hidden = count !== 0;
+  }
+
+  // SMOOTH SCROLL
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener("click", event => {
+      const targetId = link.getAttribute("href");
+
+      if (!targetId || targetId === "#") return;
+
+      const target = document.querySelector(targetId);
+
+      if (target) {
+        event.preventDefault();
+
+        target.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
         });
-      });
-
-      renderMedia();
-      updateDashboard();
-      updateStorageDisplay();
-
-      if (files.length) {
-        showToast(`${files.length} file(s) added in this browser.`);
       }
-
-      fileInput.value = "";
     });
-  }
-}
-
-function setupFolders() {
-  const createButton = $("createFolderButton");
-
-  if (createButton) {
-    createButton.addEventListener("click", createFolder);
-  }
-}
-
-function createFolder() {
-  const name = prompt("Enter a folder name:");
-
-  if (!name || !name.trim()) return;
-
-  folders.push({
-    id: createId(),
-    name: name.trim(),
-    createdAt: Date.now()
   });
 
-  saveStorage(STORAGE_KEYS.folders, folders);
-  renderFolders();
-  updateDashboard();
-  showToast("Folder created.");
-}
+  // REVEAL ANIMATION
+  const revealElements = document.querySelectorAll(
+    ".section-heading, .video-card, .footer-content"
+  );
 
-function renderFolders() {
-  const container = $("folderGrid");
-  if (!container) return;
-
-  container.innerHTML = "";
-
-  folders.forEach((folder) => {
-    const card = document.createElement("div");
-    card.className = "folder-card";
-
-    const count = mediaFiles.filter(
-      (file) => file.folderId === folder.id
-    ).length;
-
-    card.innerHTML = `
-      <div class="folder-icon">📁</div>
-      <div class="folder-details">
-        <h3>${escapeHTML(folder.name)}</h3>
-        <p>${count} file(s)</p>
-      </div>
-      <button class="folder-delete" type="button" aria-label="Delete folder">×</button>
-    `;
-
-    card.querySelector(".folder-delete").addEventListener("click", (event) => {
-      event.stopPropagation();
-
-      if (!confirm(`Delete folder "${folder.name}"?`)) return;
-
-      folders = folders.filter((item) => item.id !== folder.id);
-
-      mediaFiles.forEach((file) => {
-        if (file.folderId === folder.id) file.folderId = null;
-      });
-
-      saveStorage(STORAGE_KEYS.folders, folders);
-      renderFolders();
-      renderMedia();
-      updateDashboard();
-      showToast("Folder deleted.");
-    });
-
-    container.appendChild(card);
-  });
-}
-
-function setupSearchAndFilters() {
-  const searchInput = $("mediaSearchInput");
-  const filter = $("mediaFilter");
-  const sort = $("mediaSort");
-
-  if (searchInput) {
-    searchInput.addEventListener("input", () => {
-      searchQuery = searchInput.value.toLowerCase().trim();
-      renderMedia();
-    });
-  }
-
-  if (filter) {
-    filter.addEventListener("change", () => {
-      currentFilter = filter.value;
-      renderMedia();
-    });
-  }
-
-  if (sort) {
-    sort.addEventListener("change", () => {
-      mediaSort = sort.value;
-      renderMedia();
-    });
-  }
-}
-
-function getFilteredMedia() {
-  let result = [...mediaFiles];
-
-  if (searchQuery) {
-    result = result.filter((file) =>
-      file.name.toLowerCase().includes(searchQuery)
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries, currentObserver) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("revealed");
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.12
+      }
     );
-  }
 
-  if (currentFilter === "videos") {
-    result = result.filter((file) => file.type.startsWith("video/"));
-  } else if (currentFilter === "photos") {
-    result = result.filter((file) => file.type.startsWith("image/"));
-  }
+    revealElements.forEach(element => {
+      element.classList.add("reveal-element");
+      observer.observe(element);
+    });
 
-  if (currentPage === "Recent") {
-    result.sort((a, b) => b.modified - a.modified);
-    result = result.slice(0, 10);
-  } else if (mediaSort === "oldest") {
-    result.sort((a, b) => a.modified - b.modified);
-  } else if (mediaSort === "name") {
-    result.sort((a, b) => a.name.localeCompare(b.name));
-  } else {
-    result.sort((a, b) => b.modified - a.modified);
-  }
+    const revealStyle = document.createElement("style");
 
-  return result;
-}
+    revealStyle.textContent = `
+      .reveal-element {
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity .7s ease, transform .7s ease;
+      }
 
-function renderMedia() {
-  const container = $("mediaGrid");
-  if (!container) return;
+      .reveal-element.revealed {
+        opacity: 1;
+        transform: translateY(0);
+      }
 
-  const files = getFilteredMedia();
-  container.innerHTML = "";
-
-  files.forEach((file) => {
-    const isVideo = file.type.startsWith("video/");
-    const isImage = file.type.startsWith("image/");
-    const card = document.createElement("article");
-
-    card.className = "media-card";
-    card.dataset.id = file.id;
-
-    const preview = isImage
-      ? `<img src="${file.url}" alt="${escapeHTML(file.name)}">`
-      : isVideo
-        ? `<video src="${file.url}" muted preload="metadata"></video>`
-        : `<div class="media-file-icon">📄</div>`;
-
-    card.innerHTML = `
-      <label class="media-select">
-        <input type="checkbox" class="media-checkbox" ${selectedMedia.has(file.id) ? "checked" : ""}>
-        <span></span>
-      </label>
-      <div class="media-preview">${preview}</div>
-      <div class="media-details">
-        <h3 title="${escapeHTML(file.name)}">${escapeHTML(file.name)}</h3>
-        <p>${formatBytes(file.size)} · ${formatDate(file.modified)}</p>
-      </div>
-      <div class="media-actions">
-        <button type="button" class="media-open">Open</button>
-        <button type="button" class="media-info">Info</button>
-        <button type="button" class="media-share">Share</button>
-      </div>
+      @media (prefers-reduced-motion: reduce) {
+        .reveal-element {
+          opacity: 1;
+          transform: none;
+        }
+      }
     `;
 
-    card.querySelector(".media-checkbox").addEventListener("change", (event) => {
-      if (event.target.checked) {
-        selectedMedia.add(file.id);
-      } else {
-        selectedMedia.delete(file.id);
-      }
-
-      updateSelectionDisplay();
-    });
-
-    card.querySelector(".media-open").addEventListener("click", () => {
-      if (isVideo) openVideo(file);
-      else if (isImage) openImage(file);
-      else showFileInfo(file);
-    });
-
-    card.querySelector(".media-info").addEventListener("click", () => {
-      showFileInfo(file);
-    });
-
-    card.querySelector(".media-share").addEventListener("click", () => {
-      openShare(file);
-    });
-
-    container.appendChild(card);
-  });
-
-  const resultCount = $("mediaResultCount");
-  if (resultCount) {
-    resultCount.textContent = `${files.length} item(s)`;
+    document.head.appendChild(revealStyle);
   }
 
-  updateSelectionDisplay();
-}
+  // REDUCED MOTION SUPPORT
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  );
 
-function openImage(file) {
-  const modal = $("videoModal");
-  const player = $("mainVideoPlayer");
-
-  if (!modal || !player) {
-    window.open(file.url, "_blank", "noopener");
-    return;
+  if (reducedMotion.matches && particleContainer) {
+    particleContainer.innerHTML = "";
   }
 
-  player.pause();
-  player.removeAttribute("src");
-  player.load();
-
-  const image = document.createElement("img");
-  image.src = file.url;
-  image.alt = file.name;
-  image.style.maxWidth = "100%";
-  image.style.maxHeight = "75vh";
-  image.style.objectFit = "contain";
-
-  const existingImage = modal.querySelector(".image-preview");
-  if (existingImage) existingImage.remove();
-
-  image.className = "image-preview";
-  player.insertAdjacentElement("afterend", image);
-  player.hidden = true;
-
-  modal.classList.add("active");
-  modal.setAttribute("aria-hidden", "false");
-
-  if ($("videoTitle")) $("videoTitle").textContent = file.name;
-}
-
-function openVideo(file) {
-  const modal = $("videoModal");
-  const player = $("mainVideoPlayer");
-
-  if (!modal || !player) {
-    window.open(file.url, "_blank", "noopener");
-    return;
-  }
-
-  const oldImage = modal.querySelector(".image-preview");
-  if (oldImage) oldImage.remove();
-
-  player.hidden = false;
-  player.src = file.url;
-  player.load();
-
-  currentMedia = file;
-
-  if ($("videoTitle")) $("videoTitle").textContent = file.name;
-
-  modal.classList.add("active");
-  modal.setAttribute("aria-hidden", "false");
-
-  player.play().catch(() => {});
-}
-
-function closeVideo() {
-  const modal = $("videoModal");
-  const player = $("mainVideoPlayer");
-
-  if (player) {
-    player.pause();
-    player.removeAttribute("src");
-    player.load();
-    player.hidden = false;
-  }
-
-  if (modal) {
-    modal.classList.remove("active");
-    modal.setAttribute("aria-hidden", "true");
-
-    const image = modal.querySelector(".image-preview");
-    if (image) image.remove();
-  }
-
-  currentMedia = null;
-}
-
-function setupVideoPlayer() {
-  const closeButton = $("closeVideoButton");
-  const player = $("mainVideoPlayer");
-  const speed = $("playbackSpeedSelect");
-  const volume = $("volumeSlider");
-  const mute = $("muteButton");
-  const fullscreen = $("fullscreenButton");
-  const progress = $("videoProgress");
-
-  if (closeButton) closeButton.addEventListener("click", closeVideo);
-
-  if (speed && player) {
-    speed.addEventListener("change", () => {
-      player.playbackRate = Number(speed.value) || 1;
-    });
-  }
-
-  if (volume && player) {
-    volume.addEventListener("input", () => {
-      player.volume = Number(volume.value);
-      player.muted = player.volume === 0;
-
-      if ($("volumeValue")) {
-        $("volumeValue").textContent = `${Math.round(player.volume * 100)}%`;
-      }
-    });
-  }
-
-  if (mute && player) {
-    mute.addEventListener("click", () => {
-      player.muted = !player.muted;
-      mute.textContent = player.muted ? "Unmute" : "Mute";
-    });
-  }
-
-  if (fullscreen && player) {
-    fullscreen.addEventListener("click", () => {
-      if (player.requestFullscreen) {
-        player.requestFullscreen().catch(() => {});
-      }
-    });
-  }
-
-  if (progress && player) {
-    progress.addEventListener("input", () => {
-      if (player.duration) {
-        player.currentTime =
-          (Number(progress.value) / 100) * player.duration;
-      }
-    });
-  }
-
-  if (player) {
-    player.addEventListener("timeupdate", () => {
-      if (player.duration) {
-        if (progress) {
-          progress.value = (player.currentTime / player.duration) * 100;
-        }
-
-        if ($("currentVideoTime")) {
-          $("currentVideoTime").textContent = formatTime(player.currentTime);
-        }
-
-        if ($("totalVideoDuration")) {
-          $("totalVideoDuration").textContent = formatTime(player.duration);
-        }
-      }
-    });
-  }
-}
-
-function formatTime(seconds) {
-  if (!Number.isFinite(seconds)) return "0:00";
-
-  const minutes = Math.floor(seconds / 60);
-  const remaining = Math.floor(seconds % 60);
-
-  return `${minutes}:${String(remaining).padStart(2, "0")}`;
-}
-
-function setupFileInfo() {
-  const closeButton = $("closeFileInfoButton");
-  const downloadButton = $("downloadFileButton");
-
-  if (closeButton) {
-    closeButton.addEventListener("click", closeFileInfo);
-  }
-
-  if (downloadButton) {
-    downloadButton.addEventListener("click", () => {
-      if (currentMedia) downloadFile(currentMedia);
-    });
-  }
-}
-
-function showFileInfo(file) {
-  currentMedia = file;
-
-  const modal = $("fileInfoModal");
-  if (!modal) return;
-
-  if ($("fileInfoName")) $("fileInfoName").textContent = file.name;
-  if ($("fileInfoType")) $("fileInfoType").textContent = file.type || "Unknown";
-  if ($("fileInfoSize")) $("fileInfoSize").textContent = formatBytes(file.size);
-  if ($("fileInfoModified")) {
-    $("fileInfoModified").textContent = formatDate(file.modified);
-  }
-
-  if ($("fileInfoIcon")) {
-    $("fileInfoIcon").textContent = file.type.startsWith("video/")
-      ? "🎬"
-      : file.type.startsWith("image/")
-        ? "🖼️"
-        : "📄";
-  }
-
-  modal.classList.add("active");
-  modal.setAttribute("aria-hidden", "false");
-}
-
-function closeFileInfo() {
-  const modal = $("fileInfoModal");
-
-  if (modal) {
-    modal.classList.remove("active");
-    modal.setAttribute("aria-hidden", "true");
-  }
-}
-
-function downloadFile(file) {
-  if (!file || !file.url) return;
-
-  const link = document.createElement("a");
-  link.href = file.url;
-  link.download = file.name;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-}
-
-function setupShareModal() {
-  const closeButton = $("closeShareButton");
-  const copyButton = $("copyShareLinkButton");
-
-  if (closeButton) closeButton.addEventListener("click", closeShare);
-
-  if (copyButton) {
-    copyButton.addEventListener("click", async () => {
-      const status = $("shareStatus");
-      const link = currentMedia ? currentMedia.url : "";
-
-      try {
-        await navigator.clipboard.writeText(link);
-        if (status) status.textContent = "Link copied.";
-      } catch {
-        if (status) status.textContent = "Copy is not available in this browser.";
-      }
-    });
-  }
-}
-
-function openShare(file) {
-  currentMedia = file;
-
-  const modal = $("shareModal");
-  if (!modal) {
-    showToast("Share is available only for this browser session.");
-    return;
-  }
-
-  if ($("shareFileName")) $("shareFileName").textContent = file.name;
-  if ($("shareStatus")) {
-    $("shareStatus").textContent =
-      "This temporary browser link is not a public cloud link.";
-  }
-
-  modal.classList.add("active");
-  modal.setAttribute("aria-hidden", "false");
-}
-
-function closeShare() {
-  const modal = $("shareModal");
-
-  if (modal) {
-    modal.classList.remove("active");
-    modal.setAttribute("aria-hidden", "true");
-  }
-}
-
-function setupBulkActions() {
-  const selectAll = $("selectAllMedia");
-  const downloadButton = $("downloadSelectedButton");
-  const removeButton = $("removeSelectedButton");
-
-  if (selectAll) {
-    selectAll.addEventListener("change", () => {
-      const visible = getFilteredMedia();
-
-      if (selectAll.checked) {
-        visible.forEach((file) => selectedMedia.add(file.id));
-      } else {
-        visible.forEach((file) => selectedMedia.delete(file.id));
-      }
-
-      renderMedia();
-    });
-  }
-
-  if (downloadButton) {
-    downloadButton.addEventListener("click", () => {
-      const selected = mediaFiles.filter((file) => selectedMedia.has(file.id));
-      selected.forEach(downloadFile);
-    });
-  }
-
-  if (removeButton) {
-    removeButton.addEventListener("click", () => {
-      if (!selectedMedia.size) return;
-
-      if (!confirm(`Remove ${selectedMedia.size} selected file(s) from this page?`)) {
-        return;
-      }
-
-      mediaFiles = mediaFiles.filter((file) => !selectedMedia.has(file.id));
-      selectedMedia.clear();
-
-      renderMedia();
-      updateDashboard();
-      updateStorageDisplay();
-      showToast("Selected files removed from this browser session.");
-    });
-  }
-}
-
-function updateSelectionDisplay() {
-  const count = $("selectedMediaCount");
-  if (count) count.textContent = `${selectedMedia.size} selected`;
-
-  const selectAll = $("selectAllMedia");
-  if (selectAll) {
-    const visible = getFilteredMedia();
-    selectAll.checked =
-      visible.length > 0 && visible.every((file) => selectedMedia.has(file.id));
-  }
-}
-
-function setupQuickActions() {
-  const upload = $("quickUploadButton");
-  const createWelcome = $("welcomeCreateFolderButton");
-  const createFolderAction = $("quickFolderButton");
-  const browseMedia = $("quickMediaButton");
-
-  if (upload) {
-    upload.addEventListener("click", () => {
-      if ($("fileInput")) $("fileInput").click();
-    });
-  }
-
-  if (createWelcome) createWelcome.addEventListener("click", createFolder);
-  if (createFolderAction) createFolderAction.addEventListener("click", createFolder);
-
-  if (browseMedia) {
-    browseMedia.addEventListener("click", () => {
-      renderNavigationPage("All Files");
-    });
-  }
-}
-
-function setupSidebar() {
-  const menuButton = $("menuButton");
-
-  if (menuButton) {
-    menuButton.addEventListener("click", () => {
-      const sidebar = $("sidebar");
-      if (sidebar) sidebar.classList.toggle("active");
-    });
-  }
-}
-
-function closeSidebarOnMobile() {
-  const sidebar = $("sidebar");
-
-  if (sidebar && window.innerWidth <= 900) {
-    sidebar.classList.remove("active");
-  }
-}
-
-function setupTeraBoxPreview() {
-  const frame = $("teraBoxFrame");
-  if (!frame) return;
-
-  frame.addEventListener("error", () => {
-    showToast("TeraBox preview could not load here. Open its share link directly.");
-  });
-}
-
-function updateDashboard() {
-  const videos = mediaFiles.filter((file) => file.type.startsWith("video/"));
-  const photos = mediaFiles.filter((file) => file.type.startsWith("image/"));
-
-  if ($("totalFiles")) $("totalFiles").textContent = mediaFiles.length;
-  if ($("totalVideos")) $("totalVideos").textContent = videos.length;
-  if ($("totalPhotos")) $("totalPhotos").textContent = photos.length;
-  if ($("totalFolders")) $("totalFolders").textContent = folders.length;
-}
-
-function updateStorageDisplay() {
-  const used = mediaFiles.reduce((sum, file) => sum + file.size, 0);
-
-  if ($("storageUsed")) $("storageUsed").textContent = formatBytes(used);
-
-  // This is a local browser estimate, not TeraBox or cloud storage usage.
-  const demoCapacity = 1024 * 1024 * 1024;
-  const percentage = Math.min((used / demoCapacity) * 100, 100);
-
-  if ($("storageProgress")) {
-    $("storageProgress").style.width = `${percentage}%`;
-  }
-
-  if ($("storageRemaining")) {
-    $("storageRemaining").textContent =
-      `${formatBytes(Math.max(0, demoCapacity - used))} demo space remaining`;
-  }
-}
-
-function handleKeyboardShortcuts(event) {
-  if (event.key === "Escape") {
-    closeVideo();
-    closeFileInfo();
-    closeShare();
-  }
-
-  if (
-    (event.ctrlKey || event.metaKey) &&
-    event.key.toLowerCase() === "u"
-  ) {
-    event.preventDefault();
-    if ($("fileInput")) $("fileInput").click();
-  }
-}
-
-function clearMediaPreviews() {
-  objectUrls.forEach((url) => URL.revokeObjectURL(url));
-  objectUrls = [];
-}
-
-document.addEventListener("DOMContentLoaded", initializeApp);
-
-window.addEventListener("beforeunload", clearMediaPreviews);
+  // FINAL ICON REFRESH
+  refreshIcons();
+
+  console.log(
+    "%c MASTERMIND CLOUD ",
+    "background:linear-gradient(90deg,#648cff,#a56bff);color:white;padding:10px 18px;border-radius:8px;font-weight:bold;"
+  );
+
+  console.log(
+    "%c Premium Cloud Experience Initialized ",
+    "color:#648cff;font-weight:bold;"
+  );
+
+});
