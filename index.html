@@ -1,0 +1,564 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="MASTERMIND x CLOUD SERVER - Personal file workspace">
+  <title>MASTERMIND x CLOUD SERVER</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="midnight">
+
+  <div class="app-layout">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="logo">
+        <div class="logo-icon">M</div>
+        <div>
+          <h2>MASTERMIND</h2>
+          <p>CLOUD SERVER</p>
+        </div>
+      </div>
+
+      <p class="nav-label">MAIN MENU</p>
+
+      <nav class="nav-menu">
+        <button class="nav-link active" data-page="Dashboard">
+          <span class="nav-icon">⌂</span> Dashboard
+        </button>
+        <button class="nav-link" data-page="All Files">
+          <span class="nav-icon">▤</span> All Files
+        </button>
+        <button class="nav-link" data-page="Folders">
+          <span class="nav-icon">📁</span> Folders
+        </button>
+        <button class="nav-link" data-page="Shared Files">
+          <span class="nav-icon">↗</span> Shared Files
+        </button>
+        <button class="nav-link" data-page="Recent">
+          <span class="nav-icon">◷</span> Recent
+        </button>
+        <button class="nav-link" data-page="Trash">
+          <span class="nav-icon">▧</span> Trash
+        </button>
+      </nav>
+
+      <p class="nav-label">CUSTOMIZATION</p>
+
+      <nav class="nav-menu">
+        <button class="nav-link" data-page="Themes">
+          <span class="nav-icon">◐</span> Themes
+        </button>
+        <button class="nav-link" data-page="Settings">
+          <span class="nav-icon">⚙</span> Settings
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-brand-card">
+          <div class="sidebar-brand-icon">☁</div>
+          <strong>MASTERMIND CLOUD</strong>
+          <p>Your personal digital workspace.</p>
+          <span class="local-status"><i></i> Local Mode</span>
+        </div>
+        <p class="sidebar-copyright">POWERED BY MASTERMIND</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-button" id="menuButton" aria-label="Toggle menu">☰</button>
+          <div>
+            <h3>My Cloud Workspace</h3>
+            <p>Manage your digital files in one place.</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="theme-picker">
+            <label for="themeSelect">◐ Theme</label>
+            <select id="themeSelect" aria-label="Choose website theme">
+              <optgroup label="Basic Themes">
+                <option value="midnight">Midnight Dark</option>
+                <option value="light">Classic Light</option>
+                <option value="oled">OLED Black</option>
+                <option value="slate">Slate Gray</option>
+              </optgroup>
+              <optgroup label="Blue Themes">
+                <option value="ocean">Ocean Blue</option>
+                <option value="sky">Sky Blue</option>
+                <option value="arctic">Arctic Ice</option>
+                <option value="royal">Royal Blue</option>
+              </optgroup>
+              <optgroup label="Purple Themes">
+                <option value="purple">Royal Purple</option>
+                <option value="galaxy">Galaxy</option>
+                <option value="lavender">Lavender</option>
+                <option value="neon">Neon Cyber</option>
+              </optgroup>
+              <optgroup label="Nature Themes">
+                <option value="forest">Forest Green</option>
+                <option value="emerald">Emerald</option>
+                <option value="mint">Mint Fresh</option>
+                <option value="earth">Earth Tone</option>
+              </optgroup>
+              <optgroup label="Warm Themes">
+                <option value="sunset">Sunset Orange</option>
+                <option value="rose">Rose Pink</option>
+                <option value="cherry">Cherry Red</option>
+                <option value="gold">Luxury Gold</option>
+              </optgroup>
+              <optgroup label="Special Themes">
+                <option value="coffee">Coffee Brown</option>
+                <option value="cyber">Cyberpunk</option>
+                <option value="crimson">Crimson Night</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="avatar">M</div>
+        </div>
+      </header>
+
+      <!-- Premium Welcome Dashboard -->
+      <section class="welcome-section premium-welcome">
+        <div class="welcome-content">
+          <span class="welcome-eyebrow">✦ YOUR PERSONAL WORKSPACE</span>
+          <h1>Welcome to Your Cloud Server</h1>
+          <p>One workspace for your files, folders, photos and videos.</p>
+          <div class="welcome-buttons">
+            <button class="primary-button" id="uploadButton">＋ Upload Files</button>
+            <button class="secondary-button" id="welcomeCreateFolderButton" type="button">＋ Create Folder</button>
+          </div>
+        </div>
+        <div class="welcome-art" aria-hidden="true">
+          <div class="welcome-orbit orbit-one"></div>
+          <div class="welcome-orbit orbit-two"></div>
+          <div class="welcome-cloud">☁</div>
+          <div class="welcome-floating-card floating-card-one">📁</div>
+          <div class="welcome-floating-card floating-card-two">🖼️</div>
+          <div class="welcome-floating-card floating-card-three">🎬</div>
+        </div>
+        <input type="file" id="fileInput" multiple hidden>
+      </section>
+
+      <!-- Statistics -->
+      <section class="stats-grid premium-stats">
+        <div class="stat-card stat-files">
+          <div class="stat-card-top">
+            <div class="stat-icon">▤</div>
+            <span class="stat-mini-label">LIBRARY</span>
+          </div>
+          <p>Total Files</p>
+          <h2 id="totalFiles">0</h2>
+          <span class="stat-description">Files in your workspace</span>
+        </div>
+
+        <div class="stat-card stat-videos">
+          <div class="stat-card-top">
+            <div class="stat-icon">▶</div>
+            <span class="stat-mini-label">MEDIA</span>
+          </div>
+          <p>Total Videos</p>
+          <h2 id="totalVideos">0</h2>
+          <span class="stat-description">Videos selected locally</span>
+        </div>
+
+        <div class="stat-card stat-photos">
+          <div class="stat-card-top">
+            <div class="stat-icon">▧</div>
+            <span class="stat-mini-label">GALLERY</span>
+          </div>
+          <p>Total Photos</p>
+          <h2 id="totalPhotos">0</h2>
+          <span class="stat-description">Photos selected locally</span>
+        </div>
+
+        <div class="stat-card stat-folders">
+          <div class="stat-card-top">
+            <div class="stat-icon">📁</div>
+            <span class="stat-mini-label">ORGANIZATION</span>
+          </div>
+          <p>Total Folders</p>
+          <h2 id="totalFolders">0</h2>
+          <span class="stat-description">Your created folders</span>
+        </div>
+      </section>
+
+      <!-- Storage -->
+      <section class="storage-card premium-storage">
+        <div class="storage-heading">
+          <div>
+            <span class="section-eyebrow">STORAGE OVERVIEW</span>
+            <h3>Workspace Storage</h3>
+            <p>Keep track of your selected media.</p>
+          </div>
+          <div class="storage-cloud-icon">☁</div>
+          <strong id="storageUsed">0 MB</strong>
+        </div>
+
+        <div class="storage-progress">
+          <div class="storage-progress-fill" id="storageProgress"></div>
+        </div>
+
+        <div class="storage-info">
+          <span>Used: 0 MB</span>
+          <span id="storageRemaining">Storage limit depends on your cloud plan</span>
+        </div>
+        <p class="storage-disclaimer">ⓘ Local browser preview only. Real cloud storage is not connected.</p>
+      </section>
+
+      <!-- Quick Actions -->
+      <section class="quick-actions-section">
+        <div class="section-heading">
+          <div>
+            <span class="section-eyebrow">SHORTCUTS</span>
+            <h2>Quick Actions</h2>
+            <p>Access your workspace tools quickly.</p>
+          </div>
+        </div>
+
+        <div class="quick-actions-grid">
+          <button class="quick-action-card" id="quickUploadButton" type="button">
+            <span class="quick-action-icon quick-blue">↑</span>
+            <span><strong>Upload Files</strong><small>Select files from your device</small></span>
+            <span class="quick-action-arrow">→</span>
+          </button>
+
+          <button class="quick-action-card" id="quickFolderButton" type="button">
+            <span class="quick-action-icon quick-purple">＋</span>
+            <span><strong>New Folder</strong><small>Organize your files</small></span>
+            <span class="quick-action-arrow">→</span>
+          </button>
+
+          <button class="quick-action-card" id="quickMediaButton" type="button">
+            <span class="quick-action-icon quick-green">▣</span>
+            <span><strong>Browse Media</strong><small>View your selected media</small></span>
+            <span class="quick-action-arrow">→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Folders -->
+      <section class="content-section">
+        <div class="section-heading">
+          <div>
+            <span class="section-eyebrow">FILE ORGANIZATION</span>
+            <h2>My Folders</h2>
+            <p>Organize your cloud workspace.</p>
+          </div>
+          <button class="primary-button" id="createFolderButton">＋ New Folder</button>
+        </div>
+
+        <div class="search-box">
+          <span>⌕</span>
+          <input type="search" id="searchInput" placeholder="Search folders..." autocomplete="off">
+        </div>
+
+        <div class="folder-grid" id="folderGrid">
+          <div class="empty-state">
+            <span>📂</span>
+            No folders yet. Create your first folder!
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Activity -->
+      <section class="activity-section">
+        <div class="section-heading">
+          <div>
+            <span class="section-eyebrow">WORKSPACE OVERVIEW</span>
+            <h2>Workspace Activity</h2>
+            <p>A quick look at your workspace status.</p>
+          </div>
+          <span class="activity-live-label"><i></i> LOCAL SESSION</span>
+        </div>
+
+        <div class="activity-list">
+          <div class="activity-item">
+            <span class="activity-icon activity-blue">☁</span>
+            <div>
+              <strong>Workspace initialized</strong>
+              <p>Your local workspace is ready to use.</p>
+            </div>
+            <span class="activity-tag">READY</span>
+          </div>
+          <div class="activity-item">
+            <span class="activity-icon activity-purple">◐</span>
+            <div>
+              <strong>Theme customization</strong>
+              <p>Choose from the available workspace themes.</p>
+            </div>
+            <span class="activity-tag">AVAILABLE</span>
+          </div>
+          <div class="activity-item">
+            <span class="activity-icon activity-green">▤</span>
+            <div>
+              <strong>Media management</strong>
+              <p>Preview and organize locally selected files.</p>
+            </div>
+            <span class="activity-tag">READY</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Media Search, Filter, Sorting and Bulk Actions -->
+      <section class="content-section">
+        <div class="section-heading">
+          <div>
+            <span class="section-eyebrow">YOUR MEDIA LIBRARY</span>
+            <h2>Recent Media</h2>
+            <p>Search, filter and organize your selected files.</p>
+          </div>
+        </div>
+
+        <div class="media-toolbar">
+          <div class="media-search-box">
+            <span>⌕</span>
+            <input type="search" id="mediaSearchInput" placeholder="Search media by file name..." autocomplete="off">
+          </div>
+
+          <div class="media-filter-control">
+            <label for="mediaFilter">Filter:</label>
+            <select id="mediaFilter">
+              <option value="all">All Files</option>
+              <option value="photo">Photos Only</option>
+              <option value="video">Videos Only</option>
+              <option value="file">Other Files</option>
+            </select>
+          </div>
+
+          <div class="media-sort-control">
+            <label for="mediaSort">Sort By:</label>
+            <select id="mediaSort">
+              <option value="newest" selected>Newest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="name-asc">Name: A–Z</option>
+              <option value="name-desc">Name: Z–A</option>
+              <option value="largest">Largest File First</option>
+              <option value="smallest">Smallest File First</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="bulk-actions-toolbar">
+          <label class="bulk-select-all">
+            <input type="checkbox" id="selectAllMedia">
+            <span>Select All</span>
+          </label>
+
+          <span class="selected-count" id="selectedMediaCount">0 files selected</span>
+
+          <div class="bulk-action-buttons">
+            <button type="button" class="folder-action" id="downloadSelectedButton" disabled>↓ Download Selected</button>
+            <button type="button" class="folder-action delete-action" id="removeSelectedButton" disabled>× Remove Selected</button>
+          </div>
+        </div>
+
+        <div class="media-result-count" id="mediaResultCount">Showing 0 files</div>
+
+        <div class="media-grid" id="mediaGrid">
+          <div class="empty-state">
+            <span>🖼️</span>
+            No media selected yet.
+          </div>
+        </div>
+      </section>
+
+      <!-- TeraBox Folder Preview Test -->
+      <section class="content-section" id="teraboxSection">
+        <div class="section-heading">
+          <div>
+            <span class="section-eyebrow">CLOUD VIDEO STORAGE</span>
+            <h2>MASTERMIND Cloud Videos</h2>
+            <p>Videos stored in your TeraBox shared folder.</p>
+          </div>
+        </div>
+
+        <div class="terabox-preview-card">
+          <div class="terabox-preview-header">
+            <div>
+              <strong>☁ TeraBox Folder Preview</strong>
+              <p>Testing whether TeraBox allows the folder to open inside this website.</p>
+            </div>
+            <a
+              href="https://1024terabox.com/s/1YKO97GFzIpCY1ZI3sTS9fw"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="primary-button"
+            >Open Folder ↗</a>
+          </div>
+
+          <iframe
+            src="https://1024terabox.com/s/1YKO97GFzIpCY1ZI3sTS9fw"
+            title="TeraBox Shared Video Folder"
+            width="100%"
+            height="500"
+            loading="lazy"
+            allow="fullscreen"
+            referrerpolicy="strict-origin-when-cross-origin"
+            class="terabox-frame"
+          ></iframe>
+
+          <p class="terabox-preview-note">
+            If this area is blank or shows a browser error, TeraBox does not allow this share page to be embedded here.
+            The folder link above will still open the shared folder separately.
+          </p>
+        </div>
+      </section>
+
+      <footer class="footer">
+        Developed by <strong>MASTERMIND</strong>
+        · MASTERMIND x CLOUD SERVER
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Video Player Popup -->
+  <div class="video-modal" id="videoModal" aria-hidden="true">
+    <div class="video-modal-content" role="dialog" aria-modal="true" aria-labelledby="videoTitle">
+      <div class="video-modal-header">
+        <h3 id="videoTitle">Video Player</h3>
+        <button class="video-close-button" id="closeVideoButton" type="button" aria-label="Close video player">×</button>
+      </div>
+
+      <video id="mainVideoPlayer" controls playsinline preload="metadata"></video>
+
+      <div class="custom-progress-control">
+        <input type="range" id="videoProgress" min="0" max="100" step="0.1" value="0" aria-label="Video progress">
+      </div>
+
+      <div class="custom-video-info">
+        <div class="video-time-display">
+          <span id="currentVideoTime">00:00</span>
+          <span>/</span>
+          <span id="totalVideoDuration">00:00</span>
+        </div>
+        <button type="button" id="fullscreenButton" class="video-control-button">⛶ Fullscreen</button>
+      </div>
+
+      <div class="video-volume-control">
+        <button type="button" id="muteButton" class="video-control-button" aria-label="Mute video" aria-pressed="false">🔊 Mute</button>
+        <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="1" aria-label="Video volume">
+        <span id="volumeValue">100%</span>
+      </div>
+
+      <div class="video-speed-control">
+        <label for="playbackSpeedSelect">Playback Speed</label>
+        <select id="playbackSpeedSelect">
+          <option value="0.5">0.5x</option>
+          <option value="0.75">0.75x</option>
+          <option value="1" selected>1x Normal</option>
+          <option value="1.25">1.25x</option>
+          <option value="1.5">1.5x</option>
+          <option value="2">2x</option>
+        </select>
+      </div>
+
+      <div class="video-quality-control">
+        <label for="videoQualitySelect">Video Quality</label>
+        <select id="videoQualitySelect">
+          <option value="original" selected>Original Quality</option>
+          <option value="360p" disabled>360p — Coming soon</option>
+          <option value="480p" disabled>480p — Coming soon</option>
+          <option value="720p" disabled>720p — Coming soon</option>
+          <option value="1080p" disabled>1080p — Coming soon</option>
+          <option value="2k" disabled>2K — Coming soon</option>
+          <option value="4k" disabled>4K — Coming soon</option>
+        </select>
+      </div>
+
+      <div class="quality-status is-ready" id="qualityStatus">
+        <span class="quality-status-dot"></span>
+        <span class="quality-status-text">Player Status: Ready</span>
+        <span class="quality-status-label">READY</span>
+      </div>
+
+      <p class="video-player-note">
+        Playing a locally selected video in its original quality.
+        Additional quality options require cloud video processing.
+      </p>
+      <p class="keyboard-shortcut-note">Keyboard: Space = Play/Pause · F = Fullscreen</p>
+    </div>
+  </div>
+
+  <!-- File Information Popup -->
+  <div class="file-info-modal" id="fileInfoModal" aria-hidden="true">
+    <div class="file-info-content" role="dialog" aria-modal="true" aria-labelledby="fileInfoTitle">
+      <div class="file-info-header">
+        <h3 id="fileInfoTitle">File Information</h3>
+        <button type="button" class="video-close-button" id="closeFileInfoButton" aria-label="Close file information">×</button>
+      </div>
+
+      <div class="file-info-details">
+        <div class="file-info-icon" id="fileInfoIcon">📄</div>
+        <h4 id="fileInfoName">No file selected</h4>
+
+        <div class="file-info-row"><span>File Type</span><strong id="fileInfoType">—</strong></div>
+        <div class="file-info-row"><span>File Size</span><strong id="fileInfoSize">—</strong></div>
+        <div class="file-info-row"><span>Last Modified</span><strong id="fileInfoModified">—</strong></div>
+
+        <a href="#" id="downloadFileButton" class="primary-button file-download-button" download aria-disabled="true">↓ Download File</a>
+
+        <p class="file-info-note">
+          This downloads the file selected in this browser.
+          It is not a cloud download.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share File Popup -->
+  <div class="share-modal" id="shareModal" aria-hidden="true">
+    <div class="share-modal-content" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+      <div class="share-modal-header">
+        <h3 id="shareModalTitle">Share File</h3>
+        <button type="button" class="video-close-button" id="closeShareButton" aria-label="Close share popup">×</button>
+      </div>
+
+      <div class="share-modal-body">
+        <div class="share-file-icon">↗</div>
+        <h4 id="shareFileName">No file selected</h4>
+        <div class="share-status" id="shareStatus">Cloud sharing is not connected yet.</div>
+        <button type="button" class="primary-button share-copy-button" id="copyShareLinkButton" disabled>Copy Share Link</button>
+        <p class="share-modal-note">
+          A real share link will be available after cloud storage and backend setup.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+  <!-- Dashboard shortcuts -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const uploadButton = document.getElementById("uploadButton");
+
+      document.getElementById("quickUploadButton")?.addEventListener("click", () => {
+        uploadButton?.click();
+      });
+
+      document.getElementById("welcomeCreateFolderButton")?.addEventListener("click", () => {
+        document.getElementById("createFolderButton")?.click();
+      });
+
+      document.getElementById("quickFolderButton")?.addEventListener("click", () => {
+        document.getElementById("createFolderButton")?.click();
+      });
+
+      document.getElementById("quickMediaButton")?.addEventListener("click", () => {
+        document.getElementById("mediaGrid")?.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
