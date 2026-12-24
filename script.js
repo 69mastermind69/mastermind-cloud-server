@@ -1,27 +1,84 @@
 
-/* =========================================
+/* ==================================================
    MASTERMIND CLOUD SERVER
-   Premium JavaScript
-========================================= */
+   PREMIUM CYBER-TECH JAVASCRIPT
+================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
-  // ICONS
-  if (window.lucide) {
-    window.lucide.createIcons();
+  "use strict";
+
+  /* ================================================
+     INITIAL SETTINGS
+  ================================================ */
+
+  const root = document.documentElement;
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  const isMobile = window.matchMedia(
+    "(max-width: 768px)"
+  ).matches;
+
+  /* ================================================
+     LUCIDE ICONS
+  ================================================ */
+
+  function refreshIcons() {
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
   }
 
-  // CURRENT YEAR
+  refreshIcons();
+
+  /* ================================================
+     CURRENT YEAR
+  ================================================ */
+
   const yearElement = document.getElementById("year");
 
   if (yearElement) {
     yearElement.textContent = new Date().getFullYear();
   }
 
-  // THEME SYSTEM
-  const themeToggle = document.querySelector(".theme-toggle");
-  const themePanel = document.querySelector(".theme-panel");
+  /* ================================================
+     PAGE LOADER
+  ================================================ */
+
+  const pageLoader = document.getElementById("pageLoader");
+
+  function hideLoader() {
+    if (!pageLoader) return;
+
+    pageLoader.classList.add("loaded");
+
+    setTimeout(() => {
+      pageLoader.style.display = "none";
+    }, 800);
+  }
+
+  if (document.readyState === "complete") {
+    setTimeout(hideLoader, 500);
+  } else {
+    window.addEventListener("load", () => {
+      setTimeout(hideLoader, 500);
+    }, { once: true });
+  }
+
+  // Fallback in case an external resource loads slowly.
+  setTimeout(hideLoader, 3500);
+
+  /* ================================================
+     THEME SYSTEM
+  ================================================ */
+
+  const themeToggle = document.getElementById("themeToggle");
+  const themePanel = document.getElementById("themePanel");
+
   const themeButtons = document.querySelectorAll(
-    "[data-theme]"
+    ".theme-option[data-theme]"
   );
 
   const availableThemes = [
@@ -38,16 +95,26 @@ document.addEventListener("DOMContentLoaded", () => {
       theme = "dark";
     }
 
-    document.documentElement.setAttribute(
-      "data-theme",
-      theme
-    );
+    root.setAttribute("data-theme", theme);
 
     try {
       localStorage.setItem("mastermind-theme", theme);
     } catch (error) {
-      console.warn("Theme preference could not be saved.");
+      console.warn("Theme preference storage unavailable.");
     }
+
+    themeButtons.forEach((button) => {
+      const selected =
+        button.getAttribute("data-theme") === theme;
+
+      button.classList.toggle("selected", selected);
+
+      if (selected) {
+        button.setAttribute("aria-pressed", "true");
+      } else {
+        button.setAttribute("aria-pressed", "false");
+      }
+    });
   }
 
   let savedTheme = "dark";
@@ -56,39 +123,44 @@ document.addEventListener("DOMContentLoaded", () => {
     savedTheme =
       localStorage.getItem("mastermind-theme") || "dark";
   } catch (error) {
-    console.warn("Theme storage is unavailable.");
+    console.warn("Could not read saved theme.");
   }
 
   applyTheme(savedTheme);
 
-  themeButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const selectedTheme = button.getAttribute("data-theme");
+  function closeThemePanel() {
+    if (!themePanel) return;
 
-      if (selectedTheme) {
-        applyTheme(selectedTheme);
-      }
+    themePanel.classList.remove("active");
 
-      if (themePanel) {
-        themePanel.classList.remove(
-          "active",
-          "open",
-          "show"
-        );
-      }
-    });
-  });
+    if (themeToggle) {
+      themeToggle.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  function toggleThemePanel() {
+    if (!themePanel) return;
+
+    const isOpen = themePanel.classList.toggle("active");
+
+    if (themeToggle) {
+      themeToggle.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+      );
+    }
+  }
 
   if (themeToggle && themePanel) {
+    themeToggle.setAttribute("aria-expanded", "false");
+
     themeToggle.addEventListener("click", (event) => {
       event.stopPropagation();
+      toggleThemePanel();
+    });
 
-      const isOpen =
-        themePanel.classList.contains("active") ||
-        themePanel.classList.contains("open") ||
-        themePanel.classList.contains("show");
-
-      themePanel.classList.toggle("active", !isOpen);
+    themePanel.addEventListener("click", (event) => {
+      event.stopPropagation();
     });
 
     document.addEventListener("click", (event) => {
@@ -96,66 +168,138 @@ document.addEventListener("DOMContentLoaded", () => {
         !themePanel.contains(event.target) &&
         !themeToggle.contains(event.target)
       ) {
-        themePanel.classList.remove(
-          "active",
-          "open",
-          "show"
-        );
+        closeThemePanel();
       }
     });
 
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
-        themePanel.classList.remove(
-          "active",
-          "open",
-          "show"
-        );
+        closeThemePanel();
       }
     });
   }
 
-  // BACKGROUND PARTICLES
+  themeButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const theme = button.getAttribute("data-theme");
+
+      applyTheme(theme);
+      closeThemePanel();
+    });
+  });
+
+  /* ================================================
+     BACKGROUND PARTICLES
+  ================================================ */
+
   const particleContainer = document.querySelector(
     ".bg-particles"
   );
 
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
+  function createParticles() {
+    if (!particleContainer || reducedMotion) return;
 
-  if (particleContainer && !reducedMotion) {
-    const particleCount =
-      window.innerWidth < 768 ? 16 : 30;
+    particleContainer.innerHTML = "";
 
-    for (let i = 0; i < particleCount; i++) {
+    const count = isMobile ? 14 : 32;
+
+    const fragment = document.createDocumentFragment();
+
+    for (let i = 0; i < count; i++) {
       const particle = document.createElement("span");
 
       particle.className = "particle";
 
-      particle.style.left = Math.random() * 100 + "%";
-      particle.style.animationDuration =
-        8 + Math.random() * 15 + "s";
-
-      particle.style.animationDelay =
-        Math.random() * 12 + "s";
-
       const size = 2 + Math.random() * 3;
 
+      particle.style.left = Math.random() * 100 + "%";
       particle.style.width = size + "px";
       particle.style.height = size + "px";
 
-      particleContainer.appendChild(particle);
+      particle.style.animationDuration =
+        9 + Math.random() * 17 + "s";
+
+      particle.style.animationDelay =
+        -(Math.random() * 20) + "s";
+
+      fragment.appendChild(particle);
     }
+
+    particleContainer.appendChild(fragment);
   }
 
-  // BUTTON RIPPLE EFFECT
+  createParticles();
+
+  /* ================================================
+     MOUSE PARALLAX
+  ================================================ */
+
+  const heroVisual = document.getElementById("heroVisual");
+
+  const cloudCore = document.querySelector(".cloud-core");
+
+  const visualGlow = document.querySelector(".visual-glow");
+
+  let parallaxFrame = null;
+
+  if (
+    heroVisual &&
+    cloudCore &&
+    !isMobile &&
+    !reducedMotion
+  ) {
+    heroVisual.addEventListener("mousemove", (event) => {
+      const rect = heroVisual.getBoundingClientRect();
+
+      const x =
+        (event.clientX - rect.left) / rect.width - 0.5;
+
+      const y =
+        (event.clientY - rect.top) / rect.height - 0.5;
+
+      if (parallaxFrame) {
+        cancelAnimationFrame(parallaxFrame);
+      }
+
+      parallaxFrame = requestAnimationFrame(() => {
+        cloudCore.style.transform =
+          `translate3d(${x * 15}px, ${y * 15}px, 0) rotateY(${x * 12}deg) rotateX(${-y * 12}deg)`;
+
+        if (visualGlow) {
+          visualGlow.style.transform =
+            `translate3d(${x * 25}px, ${y * 25}px, 0)`;
+        }
+
+        parallaxFrame = null;
+      });
+    });
+
+    heroVisual.addEventListener("mouseleave", () => {
+      if (parallaxFrame) {
+        cancelAnimationFrame(parallaxFrame);
+        parallaxFrame = null;
+      }
+
+      cloudCore.style.transform = "";
+      
+      if (visualGlow) {
+        visualGlow.style.transform = "";
+      }
+    });
+  }
+
+  /* ================================================
+     BUTTON RIPPLE EFFECT
+  ================================================ */
+
   const rippleButtons = document.querySelectorAll(
-    ".primary-btn, .secondary-btn, .btn"
+    ".primary-btn, .secondary-btn"
   );
 
   rippleButtons.forEach((button) => {
     button.addEventListener("click", (event) => {
+      if (reducedMotion) return;
+
       const rect = button.getBoundingClientRect();
 
       const ripple = document.createElement("span");
@@ -168,9 +312,6 @@ document.addEventListener("DOMContentLoaded", () => {
       ripple.style.top =
         event.clientY - rect.top + "px";
 
-      button.style.position = "relative";
-      button.style.overflow = "hidden";
-
       button.appendChild(ripple);
 
       setTimeout(() => {
@@ -179,34 +320,52 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // SMOOTH ANCHOR SCROLLING
+  /* ================================================
+     SMOOTH SCROLLING
+  ================================================ */
+
   document.querySelectorAll('a[href^="#"]').forEach(
     (link) => {
       link.addEventListener("click", (event) => {
         const targetId = link.getAttribute("href");
 
-        if (!targetId || targetId === "#") return;
+        if (!targetId || targetId === "#") {
+          event.preventDefault();
+
+          window.scrollTo({
+            top: 0,
+            behavior: reducedMotion ? "auto" : "smooth"
+          });
+
+          return;
+        }
 
         const target = document.querySelector(targetId);
 
-        if (target) {
-          event.preventDefault();
+        if (!target) return;
 
-          target.scrollIntoView({
-            behavior: reducedMotion ? "auto" : "smooth",
-            block: "start"
-          });
-        }
+        event.preventDefault();
+
+        target.scrollIntoView({
+          behavior: reducedMotion ? "auto" : "smooth",
+          block: "start"
+        });
       });
     }
   );
 
-  // SCROLL REVEAL
+  /* ================================================
+     SCROLL REVEAL
+  ================================================ */
+
   const revealElements = document.querySelectorAll(
     ".section-heading, .about-content, .footer-content"
   );
 
-  if ("IntersectionObserver" in window && !reducedMotion) {
+  if (
+    "IntersectionObserver" in window &&
+    !reducedMotion
+  ) {
     revealElements.forEach((element) => {
       element.classList.add("reveal-hidden");
     });
@@ -216,6 +375,7 @@ document.addEventListener("DOMContentLoaded", () => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.remove("reveal-hidden");
+
             entry.target.classList.add("reveal-visible");
 
             observer.unobserve(entry.target);
@@ -230,17 +390,67 @@ document.addEventListener("DOMContentLoaded", () => {
     revealElements.forEach((element) => {
       revealObserver.observe(element);
     });
+  } else {
+    revealElements.forEach((element) => {
+      element.classList.add("reveal-visible");
+    });
   }
 
-  // REFRESH ICONS
-  if (window.lucide) {
-    window.lucide.createIcons();
+  /* ================================================
+     BACK TO TOP
+  ================================================ */
+
+  const backToTop = document.getElementById("backToTop");
+
+  if (backToTop) {
+    function updateBackToTop() {
+      const shouldShow = window.scrollY > 350;
+
+      backToTop.classList.toggle("visible", shouldShow);
+    }
+
+    window.addEventListener(
+      "scroll",
+      updateBackToTop,
+      { passive: true }
+    );
+
+    updateBackToTop();
+
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: reducedMotion ? "auto" : "smooth"
+      });
+    });
   }
+
+  /* ================================================
+     PAGE VISIBILITY
+  ================================================ */
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      document.body.classList.add("page-hidden");
+    } else {
+      document.body.classList.remove("page-hidden");
+    }
+  });
+
+  /* ================================================
+     FINAL INITIALIZATION
+  ================================================ */
+
+  refreshIcons();
 
   console.log(
     "%c MASTERMIND CLOUD SERVER ",
-    "background:#ff174f;color:white;padding:8px 14px;border-radius:6px;font-weight:bold;"
+    "background:#ff174f;color:#fff;padding:10px 16px;border-radius:7px;font-weight:900;"
   );
 
-  console.log("Premium interface initialized.");
+  console.log(
+    "%c Premium Cyber Interface Initialized ",
+    "color:#ff527c;font-weight:bold;"
+  );
+
 });
