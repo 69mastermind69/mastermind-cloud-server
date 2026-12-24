@@ -1,38 +1,28 @@
 
-/* ==========================================
-   MASTERMIND CLOUD
-   PREMIUM JAVASCRIPT
-========================================== */
-
-"use strict";
+/* =========================================
+   MASTERMIND CLOUD SERVER
+   Premium JavaScript
+========================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
-
-  // ICON INITIALIZATION
-  function refreshIcons() {
-    if (window.lucide) {
-      window.lucide.createIcons();
-    }
+  // ICONS
+  if (window.lucide) {
+    window.lucide.createIcons();
   }
 
-  refreshIcons();
-
-
   // CURRENT YEAR
-  const yearElement = document.getElementById("currentYear");
+  const yearElement = document.getElementById("year");
 
   if (yearElement) {
     yearElement.textContent = new Date().getFullYear();
   }
 
-
   // THEME SYSTEM
-  const themeButton = document.getElementById("themeButton");
-  const themePanel = document.getElementById("themePanel");
-  const closeThemeButton = document.getElementById("closeThemeButton");
-  const backdrop = document.getElementById("panelBackdrop");
-
-  const themeOptions = document.querySelectorAll(".theme-option");
+  const themeToggle = document.querySelector(".theme-toggle");
+  const themePanel = document.querySelector(".theme-panel");
+  const themeButtons = document.querySelectorAll(
+    "[data-theme]"
+  );
 
   const availableThemes = [
     "dark",
@@ -43,344 +33,214 @@ document.addEventListener("DOMContentLoaded", () => {
     "sunset"
   ];
 
-
-  // APPLY THEME
   function applyTheme(theme) {
-
     if (!availableThemes.includes(theme)) {
       theme = "dark";
     }
 
-    document.documentElement.dataset.theme = theme;
+    document.documentElement.setAttribute(
+      "data-theme",
+      theme
+    );
 
     try {
-      localStorage.setItem("mastermind_cloud_theme", theme);
+      localStorage.setItem("mastermind-theme", theme);
     } catch (error) {
       console.warn("Theme preference could not be saved.");
     }
-
-    themeOptions.forEach(option => {
-
-      option.classList.toggle(
-        "active",
-        option.dataset.theme === theme
-      );
-
-    });
-
   }
 
-
-  // LOAD SAVED THEME
   let savedTheme = "dark";
 
   try {
     savedTheme =
-      localStorage.getItem("mastermind_cloud_theme") || "dark";
+      localStorage.getItem("mastermind-theme") || "dark";
   } catch (error) {
-    console.warn("Saved theme unavailable.");
+    console.warn("Theme storage is unavailable.");
   }
 
   applyTheme(savedTheme);
 
+  themeButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const selectedTheme = button.getAttribute("data-theme");
 
-  // OPEN THEME PANEL
-  function openThemePanel() {
+      if (selectedTheme) {
+        applyTheme(selectedTheme);
+      }
 
-    themePanel?.classList.add("active");
-    backdrop?.classList.add("active");
+      if (themePanel) {
+        themePanel.classList.remove(
+          "active",
+          "open",
+          "show"
+        );
+      }
+    });
+  });
 
-    themePanel?.setAttribute("aria-hidden", "false");
+  if (themeToggle && themePanel) {
+    themeToggle.addEventListener("click", (event) => {
+      event.stopPropagation();
 
-  }
+      const isOpen =
+        themePanel.classList.contains("active") ||
+        themePanel.classList.contains("open") ||
+        themePanel.classList.contains("show");
 
-
-  // CLOSE THEME PANEL
-  function closeThemePanel() {
-
-    themePanel?.classList.remove("active");
-    backdrop?.classList.remove("active");
-
-    themePanel?.setAttribute("aria-hidden", "true");
-
-  }
-
-
-  // THEME BUTTON EVENTS
-  themeButton?.addEventListener("click", openThemePanel);
-
-  closeThemeButton?.addEventListener(
-    "click",
-    closeThemePanel
-  );
-
-  backdrop?.addEventListener(
-    "click",
-    closeThemePanel
-  );
-
-
-  // SELECT THEME
-  themeOptions.forEach(option => {
-
-    option.addEventListener("click", () => {
-
-      applyTheme(option.dataset.theme);
-
+      themePanel.classList.toggle("active", !isOpen);
     });
 
-  });
+    document.addEventListener("click", (event) => {
+      if (
+        !themePanel.contains(event.target) &&
+        !themeToggle.contains(event.target)
+      ) {
+        themePanel.classList.remove(
+          "active",
+          "open",
+          "show"
+        );
+      }
+    });
 
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        themePanel.classList.remove(
+          "active",
+          "open",
+          "show"
+        );
+      }
+    });
+  }
 
-  // ESCAPE KEY
-  document.addEventListener("keydown", event => {
+  // BACKGROUND PARTICLES
+  const particleContainer = document.querySelector(
+    ".bg-particles"
+  );
 
-    if (event.key === "Escape") {
-      closeThemePanel();
-    }
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
 
-  });
-
-
-  // ANIMATED PARTICLES
-  const particleContainer = document.getElementById("particles");
-
-  function createParticles() {
-
-    if (!particleContainer) return;
-
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (reducedMotion) return;
-
+  if (particleContainer && !reducedMotion) {
     const particleCount =
-      window.innerWidth < 600 ? 16 : 30;
-
-    particleContainer.innerHTML = "";
+      window.innerWidth < 768 ? 16 : 30;
 
     for (let i = 0; i < particleCount; i++) {
-
       const particle = document.createElement("span");
 
-      particle.className = "live-particle";
+      particle.className = "particle";
 
-      const size = Math.random() * 4 + 2;
-      const left = Math.random() * 100;
-      const duration = Math.random() * 12 + 8;
-      const delay = Math.random() * 10;
+      particle.style.left = Math.random() * 100 + "%";
+      particle.style.animationDuration =
+        8 + Math.random() * 15 + "s";
 
-      particle.style.cssText = `
-        position: absolute;
-        left: ${left}%;
-        bottom: -20px;
-        width: ${size}px;
-        height: ${size}px;
-        border-radius: 50%;
-        background: var(--primary);
-        opacity: .55;
-        box-shadow: 0 0 12px var(--primary);
-        animation: particleRise ${duration}s linear ${delay}s infinite;
-        pointer-events: none;
-      `;
+      particle.style.animationDelay =
+        Math.random() * 12 + "s";
+
+      const size = 2 + Math.random() * 3;
+
+      particle.style.width = size + "px";
+      particle.style.height = size + "px";
 
       particleContainer.appendChild(particle);
-
     }
-
   }
-
-  createParticles();
-
-
-  // PARTICLE ANIMATION CSS
-  if (!document.getElementById("liveAnimationStyles")) {
-
-    const style = document.createElement("style");
-
-    style.id = "liveAnimationStyles";
-
-    style.textContent = `
-      @keyframes particleRise {
-
-        0% {
-          transform: translate3d(0, 0, 0);
-          opacity: 0;
-        }
-
-        15% {
-          opacity: .55;
-        }
-
-        85% {
-          opacity: .35;
-        }
-
-        100% {
-          transform: translate3d(35px, -110vh, 0);
-          opacity: 0;
-        }
-
-      }
-    `;
-
-    document.head.appendChild(style);
-
-  }
-
 
   // BUTTON RIPPLE EFFECT
-  function addRipple(event) {
+  const rippleButtons = document.querySelectorAll(
+    ".primary-btn, .secondary-btn, .btn"
+  );
 
-    const button = event.currentTarget;
+  rippleButtons.forEach((button) => {
+    button.addEventListener("click", (event) => {
+      const rect = button.getBoundingClientRect();
 
-    if (button.disabled) return;
+      const ripple = document.createElement("span");
 
-    const rect = button.getBoundingClientRect();
+      ripple.className = "ripple";
 
-    const ripple = document.createElement("span");
+      ripple.style.left =
+        event.clientX - rect.left + "px";
 
-    ripple.className = "ripple-effect";
+      ripple.style.top =
+        event.clientY - rect.top + "px";
 
-    const diameter = Math.max(
-      rect.width,
-      rect.height
-    );
+      button.style.position = "relative";
+      button.style.overflow = "hidden";
 
-    ripple.style.width = `${diameter}px`;
-    ripple.style.height = `${diameter}px`;
+      button.appendChild(ripple);
 
-    ripple.style.left =
-      `${event.clientX - rect.left - diameter / 2}px`;
-
-    ripple.style.top =
-      `${event.clientY - rect.top - diameter / 2}px`;
-
-    button.appendChild(ripple);
-
-    ripple.addEventListener("animationend", () => {
-      ripple.remove();
+      setTimeout(() => {
+        ripple.remove();
+      }, 700);
     });
-
-  }
-
-
-  document.querySelectorAll(
-    ".primary-button, .secondary-button, .theme-button"
-  ).forEach(button => {
-
-    button.addEventListener("click", addRipple);
-
   });
 
+  // SMOOTH ANCHOR SCROLLING
+  document.querySelectorAll('a[href^="#"]').forEach(
+    (link) => {
+      link.addEventListener("click", (event) => {
+        const targetId = link.getAttribute("href");
 
-  // SMOOTH SCROLL
-  document.querySelectorAll('a[href^="#"]').forEach(link => {
+        if (!targetId || targetId === "#") return;
 
-    link.addEventListener("click", event => {
+        const target = document.querySelector(targetId);
 
-      const targetId = link.getAttribute("href");
+        if (target) {
+          event.preventDefault();
 
-      if (!targetId || targetId === "#") return;
+          target.scrollIntoView({
+            behavior: reducedMotion ? "auto" : "smooth",
+            block: "start"
+          });
+        }
+      });
+    }
+  );
 
-      const target = document.querySelector(targetId);
-
-      if (target) {
-
-        event.preventDefault();
-
-        target.scrollIntoView({
-          behavior: "smooth",
-          block: "start"
-        });
-
-      }
-
-    });
-
-  });
-
-
-  // REVEAL ANIMATION
+  // SCROLL REVEAL
   const revealElements = document.querySelectorAll(
     ".section-heading, .about-content, .footer-content"
   );
 
-  if ("IntersectionObserver" in window) {
+  if ("IntersectionObserver" in window && !reducedMotion) {
+    revealElements.forEach((element) => {
+      element.classList.add("reveal-hidden");
+    });
 
-    const observer = new IntersectionObserver(
-      (entries, currentObserver) => {
-
-        entries.forEach(entry => {
-
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
+            entry.target.classList.remove("reveal-hidden");
+            entry.target.classList.add("reveal-visible");
 
-            entry.target.classList.add("revealed");
-
-            currentObserver.unobserve(entry.target);
-
+            observer.unobserve(entry.target);
           }
-
         });
-
       },
       {
         threshold: 0.12
       }
     );
 
-
-    revealElements.forEach(element => {
-
-      element.classList.add("reveal-element");
-
-      observer.observe(element);
-
+    revealElements.forEach((element) => {
+      revealObserver.observe(element);
     });
-
-
-    // REVEAL STYLE
-    const revealStyle = document.createElement("style");
-
-    revealStyle.textContent = `
-      .reveal-element {
-        opacity: 0;
-        transform: translateY(22px);
-        transition: opacity .7s ease, transform .7s ease;
-      }
-
-      .reveal-element.revealed {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .reveal-element {
-          opacity: 1;
-          transform: none;
-        }
-      }
-    `;
-
-    document.head.appendChild(revealStyle);
-
   }
 
-
-  // FINAL ICON REFRESH
-  refreshIcons();
-
-
-  // CONSOLE MESSAGE
-  console.log(
-    "%c MASTERMIND CLOUD ",
-    "background:linear-gradient(90deg,#648cff,#a56bff);color:white;padding:10px 18px;border-radius:8px;font-weight:bold;"
-  );
+  // REFRESH ICONS
+  if (window.lucide) {
+    window.lucide.createIcons();
+  }
 
   console.log(
-    "%c Premium Cloud Experience Initialized ",
-    "color:#648cff;font-weight:bold;"
+    "%c MASTERMIND CLOUD SERVER ",
+    "background:#ff174f;color:white;padding:8px 14px;border-radius:6px;font-weight:bold;"
   );
 
+  console.log("Premium interface initialized.");
 });
