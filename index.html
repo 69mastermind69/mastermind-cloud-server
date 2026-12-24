@@ -6,84 +6,140 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <meta name="theme-color" content="#080609">
-  <meta name="description" content="MASTERMIND CLOUD SERVER - Your Personal Cloud Space">
+  <meta name="description" content="MASTERMIND CLOUD SERVER - Premium Cloud Access Experience.">
 
   <title>MASTERMIND CLOUD SERVER</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
-    rel="stylesheet"
-  >
-
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <!-- BACKGROUND PARTICLES -->
-  <div class="particles" id="particles"></div>
+  <!-- PAGE LOADER -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-content">
+      <div class="loader-logo">M<span>.</span></div>
+      <h2>MASTERMIND</h2>
+      <p>CLOUD SERVER INITIALIZING</p>
+      <div class="loader-track">
+        <div class="loader-progress"></div>
+      </div>
+      <span class="loader-status">ESTABLISHING CONNECTION...</span>
+    </div>
+  </div>
 
-  <div class="background-orb orb-one"></div>
-  <div class="background-orb orb-two"></div>
+  <!-- BACKGROUND -->
+  <div class="bg-particles" aria-hidden="true"></div>
+  <div class="gradient-orb one" aria-hidden="true"></div>
+  <div class="gradient-orb two" aria-hidden="true"></div>
+  <div class="cyber-grid" aria-hidden="true"></div>
+  <div class="scan-line" aria-hidden="true"></div>
 
   <!-- HEADER -->
-  <header class="topbar">
+  <header class="site-header">
+    <div class="header-content">
 
-    <div class="brand">
-      <div class="brand-icon">
-        <i data-lucide="cloud"></i>
+      <a href="#" class="brand" aria-label="MASTERMIND Home">
+        <span class="brand-symbol">M</span>
+        <span class="brand-text">
+          MASTERMIND
+          <small>CLOUD SERVER</small>
+        </span>
+      </a>
+
+      <div class="header-actions">
+
+        <div class="online-status">
+          <span class="status-light"></span>
+          ONLINE
+        </div>
+
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Open theme settings"
+          type="button"
+        >
+          <i data-lucide="palette"></i>
+        </button>
+
       </div>
-
-      <div class="brand-text">
-        <strong>MASTERMIND</strong>
-        <span>CLOUD SERVER</span>
-      </div>
-    </div>
-
-    <div class="header-actions">
-
-      <span class="online-status">
-        <span class="status-dot"></span>
-        ONLINE
-      </span>
-
-      <button
-        class="theme-button"
-        id="themeButton"
-        aria-label="Change theme"
-      >
-        <i data-lucide="palette"></i>
-      </button>
-
     </div>
   </header>
 
-  <!-- MAIN CONTENT -->
+  <!-- THEME PANEL -->
+  <div class="theme-panel" id="themePanel">
+    <div class="theme-panel-header">
+      <h3>SELECT THEME</h3>
+      <span class="theme-panel-indicator"></span>
+    </div>
+
+    <div class="theme-options">
+
+      <button class="theme-option" data-theme="dark" type="button">
+        <span class="theme-color dark-color"></span>
+        <span>Dark</span>
+      </button>
+
+      <button class="theme-option" data-theme="light" type="button">
+        <span class="theme-color light-color"></span>
+        <span>Light</span>
+      </button>
+
+      <button class="theme-option" data-theme="ocean" type="button">
+        <span class="theme-color ocean-color"></span>
+        <span>Ocean</span>
+      </button>
+
+      <button class="theme-option" data-theme="purple" type="button">
+        <span class="theme-color purple-color"></span>
+        <span>Purple</span>
+      </button>
+
+      <button class="theme-option" data-theme="emerald" type="button">
+        <span class="theme-color emerald-color"></span>
+        <span>Emerald</span>
+      </button>
+
+      <button class="theme-option" data-theme="sunset" type="button">
+        <span class="theme-color sunset-color"></span>
+        <span>Sunset</span>
+      </button>
+
+    </div>
+  </div>
+
   <main>
 
     <!-- HERO SECTION -->
-    <section class="hero">
+    <section class="hero" id="home">
 
       <div class="hero-content">
 
-        <span class="hero-tag">
-          <i data-lucide="sparkles"></i>
-          YOUR PERSONAL CLOUD SPACE
-        </span>
+        <div class="hero-tag">
+          <span class="tag-dot"></span>
+          PREMIUM CLOUD EXPERIENCE
+        </div>
 
-        <h1>
-          Welcome to
-          <span>MASTERMIND CLOUD SERVER</span>
-        </h1>
+        <div class="hero-title-wrap">
+          <h1>
+            WELCOME TO
+            <span class="hero-highlight">MASTERMIND</span>
+            <span class="hero-title-bottom">CLOUD SERVER</span>
+          </h1>
+        </div>
 
-        <p>
-          Your personal cloud destination.
-          Simple, powerful, modern and always accessible.
+        <p class="hero-description">
+          Your cloud space, your digital world.
+          Experience a clean, modern and premium cloud
+          access interface designed by MASTERMIND.
         </p>
 
         <div class="hero-buttons">
@@ -92,197 +148,240 @@
             href="https://1024terabox.com/s/1ru-YhUR2XKIWgmNC3fq1pA"
             target="_blank"
             rel="noopener noreferrer"
-            class="primary-button"
+            class="primary-btn"
           >
-            Open Cloud Server
-            <i data-lucide="external-link"></i>
+            <i data-lucide="cloud"></i>
+            <span>OPEN CLOUD SERVER</span>
+            <i data-lucide="arrow-up-right"></i>
           </a>
 
-          <a href="#about" class="secondary-button">
-            Explore
-            <i data-lucide="arrow-down"></i>
+          <a href="#about" class="secondary-btn">
+            <i data-lucide="compass"></i>
+            <span>EXPLORE</span>
           </a>
 
         </div>
 
         <!-- STATS -->
-        <div class="hero-stats">
+        <div class="stats">
 
-          <div>
+          <div class="stat-item">
+            <div class="stat-icon">
+              <i data-lucide="clock"></i>
+            </div>
             <strong>24/7</strong>
             <span>ACCESS</span>
           </div>
 
-          <div>
+          <div class="stat-item">
+            <div class="stat-icon">
+              <i data-lucide="activity"></i>
+            </div>
             <strong>100%</strong>
             <span>ONLINE</span>
           </div>
 
-          <div>
+          <div class="stat-item">
+            <div class="stat-icon">
+              <i data-lucide="database"></i>
+            </div>
             <strong>CLOUD</strong>
             <span>STORAGE</span>
           </div>
 
         </div>
-
       </div>
 
-      <!-- CLOUD VISUAL -->
-      <div class="hero-visual">
+      <!-- CYBER CLOUD VISUAL -->
+      <div class="hero-visual" id="heroVisual">
 
-        <div class="cloud-illustration">
+        <div class="visual-glow"></div>
 
-          <i data-lucide="cloud"></i>
+        <div class="orbit orbit-one">
+          <span class="orbit-dot"></span>
+        </div>
 
-          <div class="orbit orbit-one"></div>
-          <div class="orbit orbit-two"></div>
+        <div class="orbit orbit-two">
+          <span class="orbit-dot"></span>
+        </div>
 
-          <div class="floating-card floating-card-one">
+        <div class="orbit orbit-three">
+          <span class="orbit-dot"></span>
+        </div>
+
+        <div class="cloud-core">
+          <div class="cloud-core-inner">
             <i data-lucide="cloud"></i>
-            Cloud Server
+            <span>MC</span>
           </div>
+        </div>
 
-          <div class="floating-card floating-card-two">
+        <div class="floating-card card-one">
+          <div class="floating-icon">
+            <i data-lucide="cloud-check"></i>
+          </div>
+          <div>
+            <strong>CLOUD SERVER</strong>
+            <small>Digital Access</small>
+          </div>
+          <span class="card-live-dot"></span>
+        </div>
+
+        <div class="floating-card card-two">
+          <div class="floating-icon">
             <i data-lucide="shield-check"></i>
-            Easy Access
           </div>
+          <div>
+            <strong>EASY ACCESS</strong>
+            <small>Simple Experience</small>
+          </div>
+        </div>
 
+        <div class="floating-card card-three">
+          <div class="floating-icon">
+            <i data-lucide="zap"></i>
+          </div>
+          <div>
+            <strong>FAST ACCESS</strong>
+            <small>Cloud Connection</small>
+          </div>
+        </div>
+
+        <div class="visual-label">
+          <span></span>
+          SYSTEM ONLINE
         </div>
 
       </div>
-
     </section>
 
+    <!-- DIVIDER -->
+    <div class="section-divider">
+      <span></span>
+      <i data-lucide="sparkles"></i>
+      <span></span>
+    </div>
+
     <!-- ABOUT SECTION -->
-    <section class="library-section" id="about">
+    <section class="about-section" id="about">
 
       <div class="section-heading">
 
-        <div>
-          <span class="section-tag">ABOUT US</span>
-          <h2>MASTERMIND CLOUD SERVER</h2>
-
-          <p>
-            A premium and modern destination
-            for your personal cloud experience.
-          </p>
+        <div class="section-tag">
+          <i data-lucide="cpu"></i>
+          ABOUT OUR PLATFORM
         </div>
+
+        <h2>
+          YOUR DIGITAL
+          <span>CLOUD SPACE</span>
+        </h2>
+
+        <p>
+          A modern gateway to your cloud folder,
+          built with simplicity and a premium experience.
+        </p>
 
       </div>
 
       <div class="about-content">
 
-        <div class="about-icon">
-          <i data-lucide="cloud-lightning"></i>
+        <div class="about-text">
+
+          <div class="about-icon">
+            <i data-lucide="cloud-cog"></i>
+          </div>
+
+          <h3>MASTERMIND CLOUD SERVER</h3>
+
+          <p>
+            Welcome to MASTERMIND CLOUD SERVER.
+            Access your shared cloud folder through
+            one simple destination. Enjoy a clean
+            interface, smooth navigation and a
+            premium digital experience.
+          </p>
+
+          <a
+            href="https://1024terabox.com/s/1ru-YhUR2XKIWgmNC3fq1pA"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="primary-btn about-btn"
+          >
+            <i data-lucide="folder-open"></i>
+            <span>VISIT CLOUD SERVER</span>
+            <i data-lucide="arrow-up-right"></i>
+          </a>
+
         </div>
 
-        <h3>Your Cloud. Your Space.</h3>
+        <div class="about-visual">
 
-        <p>
-          Welcome to MASTERMIND CLOUD SERVER.
-          Access your cloud folder and explore
-          your available content in one place.
-        </p>
+          <div class="about-ring ring-one"></div>
+          <div class="about-ring ring-two"></div>
 
-        <a
-          href="https://1024terabox.com/s/1ru-YhUR2XKIWgmNC3fq1pA"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="primary-button"
-        >
-          Visit Cloud Server
-          <i data-lucide="arrow-up-right"></i>
-        </a>
+          <div class="about-main-icon">
+            <i data-lucide="database"></i>
+          </div>
 
+          <div class="about-mini-icon mini-one">
+            <i data-lucide="file"></i>
+          </div>
+
+          <div class="about-mini-icon mini-two">
+            <i data-lucide="folder"></i>
+          </div>
+
+          <div class="about-mini-icon mini-three">
+            <i data-lucide="cloud"></i>
+          </div>
+
+        </div>
       </div>
 
     </section>
 
-  </main>
+    <!-- FOOTER -->
+    <footer class="site-footer">
 
-  <!-- FOOTER -->
-  <footer class="footer">
+      <div class="footer-content">
 
-    <div class="footer-content">
+        <div class="footer-brand">
+          <span class="footer-logo">M.</span>
+          <div>
+            <strong>MASTERMIND</strong>
+            <small>CLOUD SERVER</small>
+          </div>
+        </div>
 
-      <div class="footer-brand">
-        <i data-lucide="cloud"></i>
-        MASTERMIND CLOUD SERVER
+        <p>
+          © <span id="year"></span>
+          MASTERMIND CLOUD SERVER.
+          All Rights Reserved.
+        </p>
+
+        <div class="developer-credit">
+          <span class="credit-line"></span>
+          <span>Developer <strong>MASTERMIND</strong></span>
+        </div>
+
       </div>
 
-      <p>Developer MASTERMIND</p>
+    </footer>
 
-      <span>
-        © <span id="currentYear"></span> All Rights Reserved.
-      </span>
+  </main>
 
-    </div>
-
-  </footer>
-
-  <!-- THEME BACKDROP -->
-  <div
-    class="panel-backdrop"
-    id="panelBackdrop"
-  ></div>
-
-  <!-- THEME PANEL -->
-  <aside
-    class="theme-panel"
-    id="themePanel"
-    aria-hidden="true"
+  <!-- BACK TO TOP -->
+  <button
+    class="back-to-top"
+    id="backToTop"
+    aria-label="Back to top"
+    type="button"
   >
+    <i data-lucide="arrow-up"></i>
+  </button>
 
-    <div class="theme-panel-header">
-
-      <h3>Choose Theme</h3>
-
-      <button
-        id="closeThemeButton"
-        aria-label="Close theme panel"
-      >
-        <i data-lucide="x"></i>
-      </button>
-
-    </div>
-
-    <div class="theme-options">
-
-      <button class="theme-option" data-theme="dark">
-        <span class="theme-color dark-color"></span>
-        Dark
-      </button>
-
-      <button class="theme-option" data-theme="light">
-        <span class="theme-color light-color"></span>
-        Light
-      </button>
-
-      <button class="theme-option" data-theme="ocean">
-        <span class="theme-color ocean-color"></span>
-        Ocean
-      </button>
-
-      <button class="theme-option" data-theme="purple">
-        <span class="theme-color purple-color"></span>
-        Purple
-      </button>
-
-      <button class="theme-option" data-theme="emerald">
-        <span class="theme-color emerald-color"></span>
-        Emerald
-      </button>
-
-      <button class="theme-option" data-theme="sunset">
-        <span class="theme-color sunset-color"></span>
-        Sunset
-      </button>
-
-    </div>
-
-  </aside>
-
-  <!-- JAVASCRIPT -->
+  <!-- SCRIPTS -->
   <script src="script.js"></script>
 
 </body>
