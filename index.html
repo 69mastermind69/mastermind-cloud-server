@@ -2,28 +2,29 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/svg+xml" href="icon.svg">
-  <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#080d25">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="theme-color" content="#080609">
-  <meta name="description" content="MASTERMIND CLOUD SERVER - Premium Cloud Access Experience.">
-
   <title>MASTERMIND CLOUD SERVER</title>
+  <meta name="description" content="MASTERMIND CLOUD SERVER - Premium Cloud Access Experience.">
+  <meta name="theme-color" content="#080d25">
+
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <script src="https://unpkg.com/lucide@latest"></script>
-
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body data-theme="cyber-blue">
+
+  <!-- SCROLL PROGRESS -->
+  <div class="scroll-progress" id="scrollProgress"></div>
 
   <!-- PAGE LOADER -->
   <div class="page-loader" id="pageLoader">
@@ -38,12 +39,15 @@
     </div>
   </div>
 
-  <!-- BACKGROUND -->
-  <div class="bg-particles" aria-hidden="true"></div>
+  <!-- LIVE BACKGROUND -->
+  <div class="bg-particles" id="bgParticles" aria-hidden="true"></div>
   <div class="gradient-orb one" aria-hidden="true"></div>
   <div class="gradient-orb two" aria-hidden="true"></div>
+  <div class="gradient-orb three" aria-hidden="true"></div>
   <div class="cyber-grid" aria-hidden="true"></div>
   <div class="scan-line" aria-hidden="true"></div>
+  <div class="ambient-glow" id="ambientGlow" aria-hidden="true"></div>
+  <div class="star-field" aria-hidden="true"></div>
 
   <!-- HEADER -->
   <header class="site-header">
@@ -58,7 +62,6 @@
       </a>
 
       <div class="header-actions">
-
         <div class="online-status">
           <span class="status-light"></span>
           ONLINE
@@ -69,18 +72,16 @@
           id="themeToggle"
           aria-label="Open theme settings"
           aria-expanded="false"
-          type="button"
-        >
+          type="button">
           <i data-lucide="palette"></i>
         </button>
-
       </div>
+
     </div>
   </header>
 
   <!-- THEME PANEL -->
   <div class="theme-panel" id="themePanel">
-
     <div class="theme-panel-header">
       <h3>SELECT THEME</h3>
       <span class="theme-panel-indicator"></span>
@@ -88,212 +89,53 @@
 
     <div class="theme-options">
 
-      <button class="theme-option" data-theme="cyber-blue" type="button" aria-pressed="true">
-        <span class="theme-color" style="background:linear-gradient(135deg,#00c8ff,#7657ff)"></span>
-        <span>Cyber Blue</span>
-      </button>
-
-      <button class="theme-option" data-theme="neon-purple" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#a855f7,#6d28d9)"></span>
-        <span>Neon Purple</span>
-      </button>
-
-      <button class="theme-option" data-theme="blood-red" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#ff1744,#8b0000)"></span>
-        <span>Blood Red</span>
-      </button>
-
-      <button class="theme-option" data-theme="emerald" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#00e676,#008f5a)"></span>
-        <span>Emerald</span>
-      </button>
-
-      <button class="theme-option" data-theme="ocean" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#00b4d8,#0077b6)"></span>
-        <span>Ocean</span>
-      </button>
-
-      <button class="theme-option" data-theme="sunset" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#ff7b54,#ff3d81)"></span>
-        <span>Sunset</span>
-      </button>
-
-      <button class="theme-option" data-theme="royal-gold" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#ffd700,#b8860b)"></span>
-        <span>Royal Gold</span>
-      </button>
-
-      <button class="theme-option" data-theme="rose-pink" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#ff69b4,#db2777)"></span>
-        <span>Rose Pink</span>
-      </button>
-
-      <button class="theme-option" data-theme="arctic" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#e0f7ff,#8ecae6)"></span>
-        <span>Arctic</span>
-      </button>
-
-      <button class="theme-option" data-theme="matrix" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#39ff14,#008000)"></span>
-        <span>Matrix</span>
-      </button>
-
-      <button class="theme-option" data-theme="galaxy" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#7b2ff7,#240046)"></span>
-        <span>Galaxy</span>
-      </button>
-
-      <button class="theme-option" data-theme="crimson" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#dc143c,#800020)"></span>
-        <span>Crimson</span>
-      </button>
-
-      <button class="theme-option" data-theme="mint" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#98ffcc,#20c997)"></span>
-        <span>Mint</span>
-      </button>
-
-      <button class="theme-option" data-theme="ice-blue" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#80deea,#00bcd4)"></span>
-        <span>Ice Blue</span>
-      </button>
-
-      <button class="theme-option" data-theme="lavender" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#c4b5fd,#9370db)"></span>
-        <span>Lavender</span>
-      </button>
-
-      <button class="theme-option" data-theme="toxic-green" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#b6ff00,#65a30d)"></span>
-        <span>Toxic Green</span>
-      </button>
-
-      <button class="theme-option" data-theme="amber" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#ffbf00,#ff8c00)"></span>
-        <span>Amber</span>
-      </button>
-
-      <button class="theme-option" data-theme="sakura" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#ffb7c5,#ff69b4)"></span>
-        <span>Sakura</span>
-      </button>
-
-      <button class="theme-option" data-theme="midnight" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#293462,#080b24)"></span>
-        <span>Midnight</span>
-      </button>
-
-      <button class="theme-option" data-theme="neon-cyan" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#00ffff,#008b8b)"></span>
-        <span>Neon Cyan</span>
-      </button>
-
-      <button class="theme-option" data-theme="inferno" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#ff4500,#ff0000)"></span>
-        <span>Inferno</span>
-      </button>
-
-      <button class="theme-option" data-theme="plasma" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#ff00ff,#7b2ff7)"></span>
-        <span>Plasma</span>
-      </button>
-
-      <button class="theme-option" data-theme="aqua" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#00ffd5,#00a6a6)"></span>
-        <span>Aqua</span>
-      </button>
-
-      <button class="theme-option" data-theme="sapphire" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#0f52ba,#001f7a)"></span>
-        <span>Sapphire</span>
-      </button>
-
-      <button class="theme-option" data-theme="ruby" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#e0115f,#8b0000)"></span>
-        <span>Ruby</span>
-      </button>
-
-      <button class="theme-option" data-theme="pearl" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#ffffff,#cbd5e1)"></span>
-        <span>Pearl</span>
-      </button>
-
-      <button class="theme-option" data-theme="copper" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#da8a67,#9a4e20)"></span>
-        <span>Copper</span>
-      </button>
-
-      <button class="theme-option" data-theme="violet" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#8f00ff,#4b0082)"></span>
-        <span>Violet</span>
-      </button>
-
-      <button class="theme-option" data-theme="lime" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#ccff00,#84cc16)"></span>
-        <span>Lime</span>
-      </button>
-
-      <button class="theme-option" data-theme="monochrome" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#eeeeee,#444444)"></span>
-        <span>Monochrome</span>
-      </button>
-
-      <button class="theme-option" data-theme="aurora" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#00f5a0,#00d9f5)"></span>
-        <span>Aurora</span>
-      </button>
-
-      <button class="theme-option" data-theme="deep-space" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#191970,#080018)"></span>
-        <span>Deep Space</span>
-      </button>
-
-      <button class="theme-option" data-theme="electric-pink" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#ff00a8,#ff4fd8)"></span>
-        <span>Electric Pink</span>
-      </button>
-
-      <button class="theme-option" data-theme="volcano" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#ff6b00,#a30000)"></span>
-        <span>Volcano</span>
-      </button>
-
-      <button class="theme-option" data-theme="tropical" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#00d084,#00a6a6)"></span>
-        <span>Tropical</span>
-      </button>
-
-      <button class="theme-option" data-theme="dream" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#f6a6ff,#a78bfa)"></span>
-        <span>Dream</span>
-      </button>
-
-      <button class="theme-option" data-theme="starlight" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#fff4b8,#b8c0ff)"></span>
-        <span>Starlight</span>
-      </button>
-
-      <button class="theme-option" data-theme="cyber-lime" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#a3ff12,#00cc66)"></span>
-        <span>Cyber Lime</span>
-      </button>
-
-      <button class="theme-option" data-theme="neon-orange" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#ff9500,#ff4500)"></span>
-        <span>Neon Orange</span>
-      </button>
-
-      <button class="theme-option" data-theme="ultra-violet" type="button" aria-pressed="false">
-        <span class="theme-color" style="background:linear-gradient(135deg,#5f00ba,#b026ff)"></span>
-        <span>Ultra Violet</span>
-      </button>
+      <button class="theme-option" data-theme="cyber-blue" aria-pressed="true" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#00c8ff,#7657ff)"></span><span>Cyber Blue</span></button>
+      <button class="theme-option" data-theme="neon-purple" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#a855f7,#6d28d9)"></span><span>Neon Purple</span></button>
+      <button class="theme-option" data-theme="blood-red" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#ff1744,#8b0000)"></span><span>Blood Red</span></button>
+      <button class="theme-option" data-theme="emerald" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#00e676,#008f5a)"></span><span>Emerald</span></button>
+      <button class="theme-option" data-theme="ocean" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#00b4d8,#0077b6)"></span><span>Ocean</span></button>
+      <button class="theme-option" data-theme="sunset" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#ff7b54,#ff3d81)"></span><span>Sunset</span></button>
+      <button class="theme-option" data-theme="royal-gold" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#ffd700,#b8860b)"></span><span>Royal Gold</span></button>
+      <button class="theme-option" data-theme="rose-pink" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#ff69b4,#db2777)"></span><span>Rose Pink</span></button>
+      <button class="theme-option" data-theme="arctic" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#e0f7ff,#8ecae6)"></span><span>Arctic</span></button>
+      <button class="theme-option" data-theme="matrix" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#39ff14,#008000)"></span><span>Matrix</span></button>
+      <button class="theme-option" data-theme="galaxy" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#7b2ff7,#240046)"></span><span>Galaxy</span></button>
+      <button class="theme-option" data-theme="crimson" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#dc143c,#800020)"></span><span>Crimson</span></button>
+      <button class="theme-option" data-theme="mint" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#98ffcc,#20c997)"></span><span>Mint</span></button>
+      <button class="theme-option" data-theme="ice-blue" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#80deea,#00bcd4)"></span><span>Ice Blue</span></button>
+      <button class="theme-option" data-theme="lavender" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#c4b5fd,#9370db)"></span><span>Lavender</span></button>
+      <button class="theme-option" data-theme="toxic-green" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#b6ff00,#65a30d)"></span><span>Toxic Green</span></button>
+      <button class="theme-option" data-theme="amber" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#ffbf00,#ff8c00)"></span><span>Amber</span></button>
+      <button class="theme-option" data-theme="sakura" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#ffb7c5,#ff69b4)"></span><span>Sakura</span></button>
+      <button class="theme-option" data-theme="midnight" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#293462,#080b24)"></span><span>Midnight</span></button>
+      <button class="theme-option" data-theme="neon-cyan" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#00ffff,#008b8b)"></span><span>Neon Cyan</span></button>
+      <button class="theme-option" data-theme="inferno" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#ff4500,#ff0000)"></span><span>Inferno</span></button>
+      <button class="theme-option" data-theme="plasma" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#ff00ff,#7b2ff7)"></span><span>Plasma</span></button>
+      <button class="theme-option" data-theme="aqua" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#00ffd5,#00a6a6)"></span><span>Aqua</span></button>
+      <button class="theme-option" data-theme="sapphire" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#0f52ba,#001f7a)"></span><span>Sapphire</span></button>
+      <button class="theme-option" data-theme="ruby" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#e0115f,#8b0000)"></span><span>Ruby</span></button>
+      <button class="theme-option" data-theme="pearl" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#ffffff,#cbd5e1)"></span><span>Pearl</span></button>
+      <button class="theme-option" data-theme="copper" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#da8a67,#9a4e20)"></span><span>Copper</span></button>
+      <button class="theme-option" data-theme="violet" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#8f00ff,#4b0082)"></span><span>Violet</span></button>
+      <button class="theme-option" data-theme="lime" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#ccff00,#84cc16)"></span><span>Lime</span></button>
+      <button class="theme-option" data-theme="monochrome" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#eeeeee,#444444)"></span><span>Monochrome</span></button>
+      <button class="theme-option" data-theme="aurora" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#00f5a0,#00d9f5)"></span><span>Aurora</span></button>
+      <button class="theme-option" data-theme="deep-space" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#191970,#080018)"></span><span>Deep Space</span></button>
+      <button class="theme-option" data-theme="electric-pink" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#ff00a8,#ff4fd8)"></span><span>Electric Pink</span></button>
+      <button class="theme-option" data-theme="volcano" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#ff6b00,#a30000)"></span><span>Volcano</span></button>
+      <button class="theme-option" data-theme="tropical" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#00d084,#00a6a6)"></span><span>Tropical</span></button>
+      <button class="theme-option" data-theme="dream" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#f6a6ff,#a78bfa)"></span><span>Dream</span></button>
+      <button class="theme-option" data-theme="starlight" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#fff4b8,#b8c0ff)"></span><span>Starlight</span></button>
+      <button class="theme-option" data-theme="cyber-lime" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#a3ff12,#00cc66)"></span><span>Cyber Lime</span></button>
+      <button class="theme-option" data-theme="neon-orange" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#ff9500,#ff4500)"></span><span>Neon Orange</span></button>
+      <button class="theme-option" data-theme="ultra-violet" aria-pressed="false" type="button"><span class="theme-color" style="background:linear-gradient(135deg,#5f00ba,#b026ff)"></span><span>Ultra Violet</span></button>
 
     </div>
   </div>
 
   <main>
 
-    <!-- HERO SECTION -->
+    <!-- HERO -->
     <section class="hero" id="home">
 
       <div class="hero-content">
@@ -319,25 +161,21 @@
 
         <div class="hero-buttons">
 
-          <!-- TERABOX BUTTON -->
           <a
             href="https://1024terabox.com/s/1ru-YhUR2XKIWgmNC3fq1pA"
             target="_blank"
             rel="noopener noreferrer"
-            class="primary-btn"
-          >
+            class="primary-btn">
             <i data-lucide="cloud"></i>
             <span>OPEN CLOUD SERVER</span>
             <i data-lucide="arrow-up-right"></i>
           </a>
 
-          <!-- GOOGLE DRIVE COVER SONGS BUTTON -->
           <a
             href="https://drive.google.com/drive/folders/1pokMC9VYMrBNUVjm0cb8KjxFLM9nv9BK?usp=drive_link"
             target="_blank"
             rel="noopener noreferrer"
-            class="primary-btn music-btn"
-          >
+            class="primary-btn music-btn">
             <i data-lucide="music-2"></i>
             <span>COVER SONGS</span>
             <i data-lucide="arrow-up-right"></i>
@@ -354,48 +192,36 @@
         <div class="stats">
 
           <div class="stat-item">
-            <div class="stat-icon">
-              <i data-lucide="clock"></i>
-            </div>
+            <div class="stat-icon"><i data-lucide="clock"></i></div>
             <strong>24/7</strong>
             <span>ACCESS</span>
           </div>
 
           <div class="stat-item">
-            <div class="stat-icon">
-              <i data-lucide="activity"></i>
-            </div>
+            <div class="stat-icon"><i data-lucide="activity"></i></div>
             <strong>100%</strong>
             <span>ONLINE</span>
           </div>
 
           <div class="stat-item">
-            <div class="stat-icon">
-              <i data-lucide="database"></i>
-            </div>
+            <div class="stat-icon"><i data-lucide="database"></i></div>
             <strong>CLOUD</strong>
             <span>STORAGE</span>
           </div>
 
         </div>
+
       </div>
 
-      <!-- CYBER CLOUD VISUAL -->
+      <!-- FUTURISTIC CLOUD VISUAL -->
       <div class="hero-visual" id="heroVisual">
 
         <div class="visual-glow"></div>
+        <div class="visual-pulse"></div>
 
-        <div class="orbit orbit-one">
-          <span class="orbit-dot"></span>
-        </div>
-
-        <div class="orbit orbit-two">
-          <span class="orbit-dot"></span>
-        </div>
-
-        <div class="orbit orbit-three">
-          <span class="orbit-dot"></span>
-        </div>
+        <div class="orbit orbit-one"><span class="orbit-dot"></span></div>
+        <div class="orbit orbit-two"><span class="orbit-dot"></span></div>
+        <div class="orbit orbit-three"><span class="orbit-dot"></span></div>
 
         <div class="cloud-core">
           <div class="cloud-core-inner">
@@ -405,9 +231,7 @@
         </div>
 
         <div class="floating-card card-one">
-          <div class="floating-icon">
-            <i data-lucide="cloud-check"></i>
-          </div>
+          <div class="floating-icon"><i data-lucide="cloud-check"></i></div>
           <div>
             <strong>CLOUD SERVER</strong>
             <small>Digital Access</small>
@@ -416,9 +240,7 @@
         </div>
 
         <div class="floating-card card-two">
-          <div class="floating-icon">
-            <i data-lucide="shield-check"></i>
-          </div>
+          <div class="floating-icon"><i data-lucide="shield-check"></i></div>
           <div>
             <strong>EASY ACCESS</strong>
             <small>Simple Experience</small>
@@ -426,9 +248,7 @@
         </div>
 
         <div class="floating-card card-three">
-          <div class="floating-icon">
-            <i data-lucide="zap"></i>
-          </div>
+          <div class="floating-icon"><i data-lucide="zap"></i></div>
           <div>
             <strong>FAST ACCESS</strong>
             <small>Cloud Connection</small>
@@ -450,7 +270,7 @@
       <span></span>
     </div>
 
-    <!-- ABOUT SECTION -->
+    <!-- ABOUT -->
     <section class="about-section" id="about">
 
       <div class="section-heading">
@@ -494,8 +314,7 @@
             href="https://1024terabox.com/s/1ru-YhUR2XKIWgmNC3fq1pA"
             target="_blank"
             rel="noopener noreferrer"
-            class="primary-btn about-btn"
-          >
+            class="primary-btn about-btn">
             <i data-lucide="folder-open"></i>
             <span>VISIT CLOUD SERVER</span>
             <i data-lucide="arrow-up-right"></i>
@@ -505,8 +324,7 @@
             href="https://drive.google.com/drive/folders/1pokMC9VYMrBNUVjm0cb8KjxFLM9nv9BK?usp=drive_link"
             target="_blank"
             rel="noopener noreferrer"
-            class="primary-btn about-btn music-btn"
-          >
+            class="primary-btn about-btn music-btn">
             <i data-lucide="music-2"></i>
             <span>OPEN COVER SONGS</span>
             <i data-lucide="arrow-up-right"></i>
@@ -518,26 +336,19 @@
 
           <div class="about-ring ring-one"></div>
           <div class="about-ring ring-two"></div>
+          <div class="about-ring ring-three"></div>
 
           <div class="about-main-icon">
             <i data-lucide="database"></i>
           </div>
 
-          <div class="about-mini-icon mini-one">
-            <i data-lucide="file"></i>
-          </div>
-
-          <div class="about-mini-icon mini-two">
-            <i data-lucide="folder"></i>
-          </div>
-
-          <div class="about-mini-icon mini-three">
-            <i data-lucide="cloud"></i>
-          </div>
+          <div class="about-mini-icon mini-one"><i data-lucide="file"></i></div>
+          <div class="about-mini-icon mini-two"><i data-lucide="folder"></i></div>
+          <div class="about-mini-icon mini-three"><i data-lucide="cloud"></i></div>
 
         </div>
-      </div>
 
+      </div>
     </section>
 
     <!-- FOOTER -->
@@ -565,7 +376,6 @@
         </div>
 
       </div>
-
     </footer>
 
   </main>
@@ -575,8 +385,7 @@
     class="back-to-top"
     id="backToTop"
     aria-label="Back to top"
-    type="button"
-  >
+    type="button">
     <i data-lucide="arrow-up"></i>
   </button>
 
