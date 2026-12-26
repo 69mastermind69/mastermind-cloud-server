@@ -1,90 +1,180 @@
 
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#030817"/>
-      <stop offset=".55" stop-color="#10132e"/>
-      <stop offset="1" stop-color="#210b38"/>
+    <!-- Premium dark background -->
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#020311"/>
+      <stop offset=".5" stop-color="#080d2b"/>
+      <stop offset="1" stop-color="#160526"/>
     </linearGradient>
-    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+
+    <!-- Chrome metallic logo -->
+    <linearGradient id="chrome" x1="0" y1="0" x2=".8" y2="1">
       <stop stop-color="#ffffff"/>
-      <stop offset=".22" stop-color="#a8f7ff"/>
-      <stop offset=".48" stop-color="#ffffff"/>
-      <stop offset=".72" stop-color="#9ba8ff"/>
-      <stop offset="1" stop-color="#e0c5ff"/>
+      <stop offset=".16" stop-color="#8ff5ff"/>
+      <stop offset=".34" stop-color="#eafaff"/>
+      <stop offset=".52" stop-color="#657cff"/>
+      <stop offset=".72" stop-color="#f4dfff"/>
+      <stop offset="1" stop-color="#a43cff"/>
     </linearGradient>
+
+    <!-- Blue purple neon -->
     <linearGradient id="neon" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#00eaff"/>
-      <stop offset=".5" stop-color="#626cff"/>
-      <stop offset="1" stop-color="#e044ff"/>
+      <stop stop-color="#00f0ff"/>
+      <stop offset=".48" stop-color="#5865ff"/>
+      <stop offset="1" stop-color="#e000ff"/>
     </linearGradient>
-    <filter id="shine" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="8" result="blur"/>
+
+    <!-- Background halo -->
+    <radialGradient id="halo">
+      <stop stop-color="#273dff" stop-opacity=".42"/>
+      <stop offset=".65" stop-color="#3710a0" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#050817" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Circuit grid -->
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none"
+            stroke="#4450a0" stroke-width=".6" opacity=".2"/>
+    </pattern>
+
+    <!-- Neon glow -->
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
+
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
   </defs>
 
-  <rect width="512" height="512" rx="105" fill="url(#bg)"/>
+  <!-- Background -->
+  <rect width="512" height="512" rx="100" fill="url(#background)"/>
+  <rect width="512" height="512" rx="100" fill="url(#grid)"/>
+  <circle cx="256" cy="225" r="235" fill="url(#halo)"/>
 
-  <circle cx="256" cy="225" r="190" fill="#3c3dba" opacity=".10"/>
-  <circle cx="256" cy="225" r="174" fill="none"
-          stroke="url(#neon)" stroke-width="5" opacity=".9"/>
-  <circle cx="256" cy="225" r="160" fill="none"
-          stroke="#9aaaff" stroke-width="1.5" opacity=".3"/>
+  <!-- Circuit decorations -->
+  <g fill="none" stroke="#4541c9" stroke-width="2" opacity=".55">
+    <path d="M0 65H65L115 115V145H155"/>
+    <path d="M0 105H42L92 155V185H145"/>
+    <path d="M0 155H45L90 200H125"/>
+    <path d="M512 65H455L405 115V145H365"/>
+    <path d="M512 110H470L420 160V190H370"/>
+    <path d="M512 165H465L420 210H385"/>
+    <path d="M0 340H55L100 295H145"/>
+    <path d="M0 390H45L95 340H135"/>
+    <path d="M512 340H455L410 295H370"/>
+    <path d="M512 390H465L415 340H380"/>
+    <path d="M75 0V55L120 100"/>
+    <path d="M435 0V55L390 100"/>
+  </g>
 
-  <path d="M256 72 L390 149 V301 L256 378 L122 301 V149 Z"
-        fill="#0b1530" fill-opacity=".8"
-        stroke="url(#neon)" stroke-width="3"/>
+  <g fill="none" stroke="#00bfff" stroke-width="2" opacity=".5">
+    <path d="M20 245H85L125 205H155"/>
+    <path d="M492 250H430L390 210H365"/>
+    <path d="M45 450H105L145 410"/>
+    <path d="M467 450H407L367 410"/>
+  </g>
 
-  <path d="M145 142 L165 130 M347 130 L367 142
-           M145 308 L165 320 M347 320 L367 308"
-        stroke="#9af7ff" stroke-width="4"
-        stroke-linecap="round" filter="url(#shine)"/>
+  <!-- Futuristic circular interface -->
+  <g transform="translate(256 220)" fill="none" stroke="url(#neon)">
+    <circle r="190" stroke-width="2" opacity=".4"/>
+    <circle r="177" stroke-width="1" opacity=".3" stroke-dasharray="5 12"/>
+    <circle r="163" stroke-width="1.5" opacity=".45"/>
+    <path d="M-190 0H-165 M165 0H190 M0-190V-165 M0 165V190"
+          stroke-width="4" opacity=".8"/>
+  </g>
 
-  <!-- Letter shadows -->
-  <text x="256" y="260" text-anchor="middle"
-        font-family="Arial Black,Arial,sans-serif"
-        font-size="112" font-weight="900"
-        letter-spacing="7" fill="#020617"
-        stroke="#020617" stroke-width="13"
-        paint-order="stroke fill">M C S</text>
+  <!-- Digital core -->
+  <g transform="translate(390 100)" fill="none">
+    <circle r="55" stroke="#275dff" stroke-width="2" opacity=".45"/>
+    <circle r="39" stroke="#00dfff" stroke-width="2" opacity=".7"/>
+    <circle r="20" stroke="#9d5bff" stroke-width="2"/>
+    <circle r="6" fill="#00eaff" filter="url(#glow)"/>
+  </g>
 
-  <!-- Main chrome logo -->
-  <text x="256" y="250" text-anchor="middle"
-        font-family="Arial Black,Arial,sans-serif"
-        font-size="108" font-weight="900"
-        letter-spacing="7" fill="url(#metal)"
-        stroke="#83eaff" stroke-width="1.5"
+  <!-- M logo shadow -->
+  <path d="M112 385L190 130L256 244L370 75L332 255"
+        fill="none" stroke="#02020c" stroke-width="58"
+        stroke-linecap="square" stroke-linejoin="bevel"
+        filter="url(#shadow)"/>
+
+  <!-- Outer neon aura -->
+  <path d="M112 385L190 130L256 244L370 75L332 255"
+        fill="none" stroke="url(#neon)" stroke-width="43"
+        stroke-linecap="square" stroke-linejoin="bevel"
+        opacity=".9" filter="url(#glow)"/>
+
+  <!-- Main metallic M -->
+  <path d="M112 385L190 130L256 244L370 75L332 255"
+        fill="none" stroke="url(#chrome)" stroke-width="27"
+        stroke-linecap="square" stroke-linejoin="bevel"/>
+
+  <!-- Chrome highlights -->
+  <path d="M190 130L256 244L370 75"
+        fill="none" stroke="#ffffff" stroke-width="4"
+        opacity=".9" filter="url(#glow)"/>
+
+  <path d="M112 385L190 130"
+        fill="none" stroke="#d9fbff" stroke-width="3"
+        opacity=".9"/>
+
+  <path d="M332 255L370 75"
+        fill="none" stroke="#00eaff" stroke-width="3"
+        opacity=".9" filter="url(#glow)"/>
+
+  <!-- Logo bottom accent -->
+  <path d="M175 414H337"
+        stroke="url(#neon)" stroke-width="3"
+        stroke-linecap="round" filter="url(#glow)"/>
+
+  <!-- CLOUD SERVER side neon lines -->
+  <path d="M92 458H160 M352 458H420"
+        stroke="url(#neon)" stroke-width="2.5"
+        stroke-linecap="round" filter="url(#glow)"/>
+
+  <!-- CLOUD SERVER premium typography -->
+  <text x="256" y="465"
+        text-anchor="middle"
+        font-family="Arial, sans-serif"
+        font-size="19"
+        font-weight="900"
+        letter-spacing="4"
+        fill="url(#chrome)"
+        stroke="#00dfff"
+        stroke-width=".5"
         paint-order="stroke fill"
-        filter="url(#shine)">M C S</text>
+        filter="url(#glow)">CLOUD SERVER</text>
 
-  <path d="M157 282 H355" stroke="url(#neon)"
-        stroke-width="4" stroke-linecap="round"
-        filter="url(#shine)"/>
+  <!-- Bottom decorative line -->
+  <path d="M205 482H307"
+        stroke="url(#neon)" stroke-width="2"
+        stroke-linecap="round" filter="url(#glow)"/>
 
-  <text x="256" y="326" text-anchor="middle"
-        font-family="Arial,sans-serif"
-        font-size="24" font-weight="900"
-        letter-spacing="3" fill="#ffffff">
-    MASTERMIND
-  </text>
+  <!-- Neon particles -->
+  <g filter="url(#glow)">
+    <circle cx="70" cy="165" r="3" fill="#c04aff"/>
+    <circle cx="130" cy="75" r="2.5" fill="#00eaff"/>
+    <circle cx="435" cy="180" r="3" fill="#00dfff"/>
+    <circle cx="445" cy="365" r="2.5" fill="#a54aff"/>
+    <circle cx="90" cy="390" r="2.5" fill="#00eaff"/>
+    <circle cx="255" cy="55" r="2" fill="#ffffff"/>
+    <circle cx="360" cy="440" r="2.5" fill="#d34aff"/>
+  </g>
 
-  <text x="256" y="351" text-anchor="middle"
-        font-family="Arial,sans-serif"
-        font-size="13" font-weight="bold"
-        letter-spacing="4" fill="#91eaff">
-    CLOUD SERVER
-  </text>
+  <!-- Interface lights -->
+  <g fill="#00eaff" filter="url(#glow)">
+    <circle cx="55" cy="245" r="3"/>
+    <circle cx="457" cy="245" r="3"/>
+    <circle cx="256" cy="35" r="3"/>
+  </g>
 
-  <path d="M215 384 H297" stroke="url(#neon)"
-        stroke-width="4" stroke-linecap="round"
-        filter="url(#shine)"/>
-
-  <circle cx="256" cy="104" r="5"
-          fill="#00eaff" filter="url(#shine)"/>
-  <circle cx="256" cy="410" r="5"
-          fill="#e044ff" filter="url(#shine)"/>
+  <g fill="#bd4aff" filter="url(#glow)">
+    <circle cx="45" cy="290" r="2.5"/>
+    <circle cx="465" cy="300" r="2.5"/>
+  </g>
 </svg>
