@@ -3547,3 +3547,596 @@ a:focus-visible {
     transform: none;
   }
 }
+
+/* ==================================================
+   MASTERMIND CLOUD SERVER
+   ULTRA 3D ANIMATION EXPERIENCE
+   ALWAYS-ON AMBIENT MOTION
+================================================== */
+
+:root {
+  --depth-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.38),
+    0 0 30px var(--glow);
+}
+
+/* ALWAYS MOVING 3D BACKGROUND */
+
+body {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  background-attachment: fixed;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: -30%;
+  z-index: -4;
+  pointer-events: none;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+body::before {
+  background:
+    radial-gradient(ellipse at 25% 35%, var(--glow), transparent 32%),
+    radial-gradient(ellipse at 75% 65%, var(--glow), transparent 30%);
+  filter: blur(55px);
+  opacity: 0.55;
+  animation: universeDrift 24s ease-in-out infinite alternate;
+}
+
+body::after {
+  background:
+    radial-gradient(circle at 50% 50%, transparent 35%, var(--accent) 35.2%, transparent 35.5%);
+  opacity: 0.08;
+  transform: scale(1);
+  animation: universePulse 12s ease-in-out infinite;
+}
+
+@keyframes universeDrift {
+  0% {
+    transform: translate3d(-4%, -2%, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, 3%, 80px) rotate(12deg) scale(1.12);
+  }
+  100% {
+    transform: translate3d(-2%, 5%, 30px) rotate(-10deg) scale(1.05);
+  }
+}
+
+@keyframes universePulse {
+  0%, 100% {
+    transform: scale(0.85) rotate(0deg);
+    opacity: 0.035;
+  }
+  50% {
+    transform: scale(1.25) rotate(180deg);
+    opacity: 0.12;
+  }
+}
+
+/* 3D BACKGROUND GRID */
+
+.cyber-grid {
+  transform: perspective(700px) rotateX(8deg) scale(1.2);
+  transform-origin: center top;
+  animation: gridDimension 18s linear infinite;
+}
+
+@keyframes gridDimension {
+  0% {
+    background-position: 0 0;
+    transform: perspective(700px) rotateX(8deg) scale(1.2);
+  }
+  100% {
+    background-position: 110px 110px;
+    transform: perspective(700px) rotateX(12deg) scale(1.3);
+  }
+}
+
+/* 3D PARTICLE DEPTH */
+
+.particle {
+  border-radius: 50%;
+  box-shadow:
+    0 0 8px var(--accent),
+    0 0 20px var(--accent),
+    0 0 35px var(--glow);
+  animation-name: particleDimension;
+}
+
+@keyframes particleDimension {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.6);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  60% {
+    transform: translate3d(45px, -55vh, 80px) scale(1.5);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(-30px, -110vh, 0) scale(0.5);
+    opacity: 0;
+  }
+}
+
+/* 3D HEADER */
+
+.site-header {
+  transform-style: preserve-3d;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+}
+
+.brand-symbol {
+  transform-style: preserve-3d;
+  animation:
+    logoGlow 3s ease-in-out infinite,
+    logoHover3D 6s ease-in-out infinite;
+}
+
+@keyframes logoHover3D {
+  0%, 100% {
+    transform: rotateY(-8deg) rotateX(4deg);
+  }
+  50% {
+    transform: rotateY(8deg) rotateX(-4deg) translateY(-3px);
+  }
+}
+
+/* 3D HERO CONTENT */
+
+.hero-content {
+  transform-style: preserve-3d;
+}
+
+.hero-tag,
+.hero-description,
+.hero-buttons,
+.stats {
+  transform-style: preserve-3d;
+  animation: contentFloat3D 7s ease-in-out infinite;
+}
+
+.hero-tag {
+  animation-delay: -1s;
+}
+
+.hero-description {
+  animation-delay: -2s;
+}
+
+.hero-buttons {
+  animation-delay: -3s;
+}
+
+@keyframes contentFloat3D {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotateX(0deg);
+  }
+  50% {
+    transform: translate3d(0, -4px, 12px) rotateX(1deg);
+  }
+}
+
+/* 3D HEADING */
+
+.hero h1 {
+  transform-style: preserve-3d;
+  animation: headingDepth 6s ease-in-out infinite;
+}
+
+@keyframes headingDepth {
+  0%, 100% {
+    transform: translateZ(0) rotateX(0deg);
+  }
+  50% {
+    transform: translateZ(12px) rotateX(1deg);
+  }
+}
+
+/* 3D CLOUD CORE */
+
+.hero-visual,
+.cloud-core,
+.cloud-core-inner {
+  transform-style: preserve-3d;
+}
+
+.cloud-core {
+  animation:
+    cloudFloat 5s ease-in-out infinite,
+    cloudGlow 4s ease-in-out infinite alternate,
+    cloudRotate3D 12s ease-in-out infinite;
+}
+
+@keyframes cloudRotate3D {
+  0%, 100% {
+    rotate: 0deg;
+  }
+  25% {
+    rotate: 3deg;
+  }
+  75% {
+    rotate: -3deg;
+  }
+}
+
+.cloud-core-inner svg {
+  animation: cloudIconDepth 4s ease-in-out infinite;
+}
+
+@keyframes cloudIconDepth {
+  0%, 100% {
+    transform: translateZ(15px) scale(1);
+  }
+  50% {
+    transform: translateZ(35px) scale(1.08);
+  }
+}
+
+/* 3D ORBIT RINGS */
+
+.orbit {
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+}
+
+.orbit-one {
+  animation: orbit3DOne 18s linear infinite;
+}
+
+.orbit-two {
+  animation: orbit3DTwo 23s linear infinite;
+}
+
+.orbit-three {
+  animation: orbit3DThree 28s linear infinite;
+}
+
+@keyframes orbit3DOne {
+  from {
+    transform: rotateX(65deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(65deg) rotateZ(360deg);
+  }
+}
+
+@keyframes orbit3DTwo {
+  from {
+    transform: rotateX(72deg) rotateY(25deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(72deg) rotateY(25deg) rotateZ(360deg);
+  }
+}
+
+@keyframes orbit3DThree {
+  from {
+    transform: rotateY(65deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateY(65deg) rotateZ(360deg);
+  }
+}
+
+/* 3D FLOATING CARDS */
+
+.floating-card {
+  transform-style: preserve-3d;
+  animation:
+    cardFloat 5s ease-in-out infinite,
+    cardDepth 8s ease-in-out infinite;
+  box-shadow: var(--depth-shadow);
+}
+
+.card-one {
+  animation-delay: 0s, -2s;
+}
+
+.card-two {
+  animation-delay: -2s, -4s;
+}
+
+.card-three {
+  animation-delay: -3.5s, -1s;
+}
+
+@keyframes cardDepth {
+  0%, 100% {
+    transform: perspective(700px) rotateY(-5deg) rotateX(3deg);
+  }
+  50% {
+    transform: perspective(700px) rotateY(5deg) rotateX(-3deg) translateZ(18px);
+  }
+}
+
+.floating-icon {
+  transform: translateZ(15px);
+  animation: iconHover3D 4s ease-in-out infinite;
+}
+
+@keyframes iconHover3D {
+  0%, 100% {
+    transform: translateZ(10px) rotateY(0deg);
+  }
+  50% {
+    transform: translateZ(25px) rotateY(18deg);
+  }
+}
+
+/* 3D BUTTONS */
+
+.primary-btn,
+.secondary-btn,
+.music-btn {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  box-shadow: var(--depth-shadow);
+}
+
+.primary-btn {
+  animation: buttonIdle3D 5s ease-in-out infinite;
+}
+
+.secondary-btn {
+  animation: buttonIdle3D 6s ease-in-out infinite reverse;
+}
+
+.music-btn {
+  animation:
+    musicGradient 5s ease infinite,
+    buttonIdle3D 5.5s ease-in-out infinite;
+}
+
+@keyframes buttonIdle3D {
+  0%, 100% {
+    transform: perspective(600px) translateY(0) rotateX(0deg);
+  }
+  50% {
+    transform: perspective(600px) translateY(-3px) rotateX(2deg);
+  }
+}
+
+.primary-btn:hover,
+.secondary-btn:hover,
+.music-btn:hover {
+  transform: perspective(600px) translateY(-7px) rotateX(8deg) scale(1.035);
+  box-shadow:
+    0 18px 35px var(--glow),
+    0 0 35px var(--accent);
+}
+
+/* 3D STATS CARDS */
+
+.stat-item {
+  transform-style: preserve-3d;
+  animation: statLevitate 7s ease-in-out infinite;
+}
+
+.stat-item:nth-child(2) {
+  animation-delay: -2s;
+}
+
+.stat-item:nth-child(3) {
+  animation-delay: -4s;
+}
+
+@keyframes statLevitate {
+  0%, 100% {
+    transform: perspective(700px) translateY(0) rotateX(0deg);
+  }
+  50% {
+    transform: perspective(700px) translateY(-6px) rotateX(3deg);
+  }
+}
+
+.stat-icon {
+  transform: translateZ(15px);
+}
+
+/* 3D ABOUT SECTION */
+
+.about-content {
+  transform-style: preserve-3d;
+  animation: aboutLevitate 9s ease-in-out infinite;
+}
+
+@keyframes aboutLevitate {
+  0%, 100% {
+    transform: perspective(1200px) rotateX(0deg) translateY(0);
+  }
+  50% {
+    transform: perspective(1200px) rotateX(1deg) translateY(-5px);
+  }
+}
+
+.about-icon,
+.about-main-icon,
+.about-mini-icon {
+  transform-style: preserve-3d;
+}
+
+.about-main-icon {
+  animation:
+    cloudFloat 5s ease-in-out infinite,
+    aboutIconRotate 9s ease-in-out infinite;
+}
+
+@keyframes aboutIconRotate {
+  0%, 100% {
+    transform: perspective(600px) rotateY(-8deg) rotateX(5deg);
+  }
+  50% {
+    transform: perspective(600px) rotateY(8deg) rotateX(-5deg);
+  }
+}
+
+.about-mini-icon {
+  animation: miniIconFloat 5s ease-in-out infinite;
+}
+
+.mini-two {
+  animation-delay: -1.7s;
+}
+
+.mini-three {
+  animation-delay: -3.2s;
+}
+
+@keyframes miniIconFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 15px) rotateY(0deg);
+  }
+  50% {
+    transform: translate3d(0, -12px, 35px) rotateY(25deg);
+  }
+}
+
+/* 3D THEME OPTIONS */
+
+.theme-option {
+  transform-style: preserve-3d;
+  animation: themeFloat 8s ease-in-out infinite;
+}
+
+.theme-option:nth-child(even) {
+  animation-delay: -3s;
+}
+
+@keyframes themeFloat {
+  0%, 100% {
+    transform: perspective(500px) translateY(0) rotateX(0deg);
+  }
+  50% {
+    transform: perspective(500px) translateY(-2px) rotateX(2deg);
+  }
+}
+
+.theme-option:hover {
+  transform: perspective(500px) translateY(-5px) rotateX(8deg) scale(1.03);
+}
+
+/* 3D SECTION DIVIDER */
+
+.section-divider span {
+  background-size: 200% 100%;
+  animation: dividerFlow 5s linear infinite;
+}
+
+@keyframes dividerFlow {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+/* 3D FOOTER */
+
+.footer-logo {
+  animation: footerLogoFloat 5s ease-in-out infinite;
+}
+
+@keyframes footerLogoFloat {
+  0%, 100% {
+    transform: perspective(400px) rotateY(-8deg) translateY(0);
+  }
+  50% {
+    transform: perspective(400px) rotateY(8deg) translateY(-4px);
+  }
+}
+
+/* 3D BACK TO TOP */
+
+.back-to-top {
+  transform-style: preserve-3d;
+}
+
+.back-to-top.visible,
+.back-to-top.show,
+.back-to-top.active {
+  animation: topButtonFloat 4s ease-in-out infinite;
+}
+
+@keyframes topButtonFloat {
+  0%, 100% {
+    transform: perspective(400px) translateY(0) rotateX(0deg);
+  }
+  50% {
+    transform: perspective(400px) translateY(-5px) rotateX(10deg);
+  }
+}
+
+/* SMOOTH 3D TRANSITIONS */
+
+a,
+button,
+.stat-item,
+.floating-card,
+.theme-option,
+.about-content {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* MOBILE PERFORMANCE */
+
+@media (max-width: 600px) {
+  body::before {
+    filter: blur(35px);
+    opacity: 0.35;
+  }
+
+  .orbit,
+  .cloud-core,
+  .about-main-icon {
+    transform-style: preserve-3d;
+  }
+
+  .floating-card,
+  .stat-item,
+  .theme-option {
+    animation-duration: 8s;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after,
+  .cyber-grid,
+  .particle,
+  .brand-symbol,
+  .hero h1,
+  .hero-tag,
+  .hero-description,
+  .hero-buttons,
+  .stats,
+  .cloud-core,
+  .cloud-core-inner svg,
+  .orbit,
+  .floating-card,
+  .floating-icon,
+  .primary-btn,
+  .secondary-btn,
+  .music-btn,
+  .stat-item,
+  .about-content,
+  .about-main-icon,
+  .about-mini-icon,
+  .theme-option,
+  .footer-logo,
+  .back-to-top {
+    animation: none !important;
+  }
+}
