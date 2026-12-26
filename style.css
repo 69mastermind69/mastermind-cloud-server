@@ -2748,3 +2748,71 @@ a:focus-visible {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+
+/* ==================================================
+   COVER SONGS - PREMIUM NEON MUSIC BUTTON
+   Added without removing the existing 40 themes
+   or any original layout and animation styles.
+================================================== */
+
+.music-btn {
+  --music-purple: #8b5cf6;
+  --music-pink: #d946ef;
+  color: #fff;
+  border: 1px solid rgba(216, 180, 254, 0.42);
+  background: linear-gradient(110deg, var(--music-purple), var(--music-pink));
+  box-shadow:
+    0 10px 30px rgba(139, 92, 246, 0.24),
+    0 0 18px rgba(217, 70, 239, 0.12);
+}
+
+.music-btn:hover {
+  box-shadow:
+    0 14px 36px rgba(139, 92, 246, 0.34),
+    0 0 28px rgba(217, 70, 239, 0.24);
+}
+
+.music-btn i:first-child {
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.45));
+}
+
+.music-btn:focus-visible {
+  outline: 2px solid #e9d5ff;
+  outline-offset: 4px;
+}
+
+.hero-buttons .music-btn,
+.about-text .music-btn {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-buttons .music-btn::after,
+.about-text .music-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(110deg, #7c3aed, #db2777);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.hero-buttons .music-btn:hover::after,
+.about-text .music-btn:hover::after {
+  opacity: 1;
+}
+
+@media (max-width: 600px) {
+  .hero-buttons .primary-btn,
+  .hero-buttons .secondary-btn {
+    width: min(100%, 340px);
+  }
+
+  .about-text .about-btn {
+    width: min(100%, 340px);
+    margin: 6px auto;
+  }
+}
